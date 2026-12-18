@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 3 · Creación de contenidos en Estudio, revisión y exportación | Asistente de documentos con IA</title>
+<meta name="description" content="Blog interactivo de la Unidad 3 del curso Asistente de documentos con IA: resúmenes de audio y modo interactivo, presentaciones, informes y mapas mentales, tarjetas, cuestionarios, infografías y tablas, videos y escenas externas, y revisión, edición, descarga y exportación.">
+<meta name="author" content="ICATHI · Campus Virtual">
+<script>document.documentElement.className += ' js';</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --azul:#3d5a96;
+  --coral:#e8755c;
+  --rosa:#d05a7e;
+  --vino:#691b31;
+  --azul-d:#2c4474;
+  --ink:#1e2a3d;
+  --muted:#5d6880;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --line:#e3e8f2;
+  --grad:linear-gradient(120deg,#3d5a96 0%,#d05a7e 55%,#e8755c 100%);
+  --grad-2:linear-gradient(120deg,#691b31 0%,#d05a7e 55%,#e8755c 100%);
+  --grad-soft:linear-gradient(120deg,rgba(61,90,150,.10),rgba(208,90,126,.10),rgba(232,117,92,.12));
+  --shadow:0 14px 38px rgba(30,42,61,.10);
+  --shadow-sm:0 6px 18px rgba(30,42,61,.08);
+  --radius:22px;
+  --radius-sm:14px;
+  --ff:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--ff);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--azul);text-decoration:none}
+button{font-family:inherit}
+ul,ol{padding-left:20px}
+
+.wrap{width:min(1140px,92vw);margin:0 auto}
+section{padding:84px 0;position:relative}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- Barra de progreso y navegación ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:120;border-radius:0 4px 4px 0;box-shadow:0 0 12px rgba(208,90,126,.55)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,232,242,.9);transition:box-shadow .25s}
+.topbar.scrolled{box-shadow:0 8px 26px rgba(30,42,61,.09)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;box-shadow:0 7px 18px rgba(208,90,126,.35);flex:0 0 auto}
+.brand-text{font-size:14px;line-height:1.15}
+.brand-text small{display:block;font-weight:700;font-size:10px;color:var(--rosa);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.menu{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;justify-content:flex-end}
+.menu a{padding:8px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.2s;white-space:nowrap}
+.menu a:hover{background:#eef2f9;color:var(--azul)}
+.menu a.active{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgba(208,90,126,.3)}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:19px;color:var(--azul);cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{padding:148px 0 74px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(650px 400px at 6% 8%,rgba(61,90,150,.16),transparent 62%),
+  radial-gradient(560px 380px at 94% 18%,rgba(232,117,92,.20),transparent 62%),
+  radial-gradient(640px 420px at 72% 100%,rgba(208,90,126,.15),transparent 62%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(61,90,150,.18) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 70%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;color:var(--azul);box-shadow:var(--shadow-sm)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(232,117,92,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(232,117,92,0)}}
+.hero h1{font-size:clamp(2.15rem,4.8vw,3.5rem);line-height:1.07;letter-spacing:-1.6px;font-weight:800;margin:18px 0 16px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.06rem;color:var(--muted);max-width:570px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12px;font-weight:700;color:var(--muted)}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:14px 28px;align-items:end;justify-content:start}
+.stat b{display:block;font-size:1.65rem;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;max-width:120px;line-height:1.3}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:var(--ff);font-weight:800;font-size:14px;padding:14px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;text-align:center;line-height:1.25}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(208,90,126,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 32px rgba(208,90,126,.42)}
+.btn-ghost{background:#fff;color:var(--azul);border:1.5px solid rgba(61,90,150,.26)}
+.btn-ghost:hover{background:#eef3fb;transform:translateY(-2px)}
+.btn-vino{background:var(--grad-2);color:#fff;box-shadow:0 10px 24px rgba(105,27,49,.28)}
+.btn-vino:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--vino)}
+.btn-light:hover{transform:translateY(-2px);background:#fff7f2}
+.btn-outline-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-outline-light:hover{background:rgba(255,255,255,.14)}
+.btn-sm{padding:9px 16px;font-size:12px}
+
+/* ---------- Imagen con respaldo ---------- */
+.img-slot{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#3d5a96 0%,#d05a7e 56%,#e8755c 100%);box-shadow:var(--shadow);aspect-ratio:16/9;isolation:isolate}
+.img-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.img-slot .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6%}
+.img-slot .fallback svg{width:100%;height:100%}
+.img-slot .cap{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(255,255,255,.92);color:var(--vino);font-size:10.5px;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow-sm);max-width:82%}
+.img-slot .cap.con-img{display:none}
+.img-slot.has-img .cap.con-img{display:inline-flex}
+.img-slot.has-img .cap.sin-img{display:none}
+.hero-visual{position:relative}
+.hero-img{aspect-ratio:16/11}
+.float-chip{position:absolute;z-index:4;background:#fff;border-radius:14px;padding:9px 13px;font-size:11.5px;font-weight:800;color:var(--ink);box-shadow:0 12px 26px rgba(30,42,61,.18);display:flex;gap:7px;align-items:center;animation:floaty 5s ease-in-out infinite;white-space:nowrap}
+.float-chip small{font-weight:700;color:var(--muted);font-size:9px;display:block;letter-spacing:.06em;text-transform:uppercase}
+.chip1{top:7%;left:-3%}
+.chip2{bottom:23%;left:-2%;animation-delay:1.1s}
+.chip3{top:15%;right:-2%;animation-delay:.6s}
+@keyframes floaty{50%{transform:translateY(-9px)}}
+
+/* ---------- Encabezados de sección ---------- */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--rosa);background:#fdf0f4;border:1px solid rgba(208,90,126,.2);padding:6px 13px;border-radius:999px}
+.sec-head{max-width:790px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.65rem,3.3vw,2.35rem);line-height:1.16;letter-spacing:-.7px;margin:14px 0 10px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:1rem}
+
+/* ---------- Tarjetas generales ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.split.wide-left{grid-template-columns:1.08fr .92fr}
+.icon-badge{width:46px;height:46px;border-radius:14px;background:var(--grad-soft);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+h3.h{font-size:1.2rem;font-weight:800;letter-spacing:-.3px}
+.muted{color:var(--muted)}
+
+/* ---------- Tema 1.1: comparador chat / cuaderno ---------- */
+.compare-wrap{margin-top:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:800;font-size:12.5px;padding:10px 16px;border-radius:999px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.tab:hover{border-color:rgba(61,90,150,.35);color:var(--azul)}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(208,90,126,.28)}
+.tab-panel{display:none;animation:fadeUp .35s ease both}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chat-demo{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:13px 16px;border-radius:16px;font-size:13.5px;line-height:1.55}
+.msg.user{align-self:flex-end;background:var(--azul);color:#fff;border-bottom-right-radius:5px;font-weight:600}
+.msg.bot{align-self:flex-start;background:#f3f6fb;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.bad{border-left:4px solid var(--coral);background:#fdf4f0}
+.msg.good{border-left:4px solid var(--azul);background:#eff3fb}
+.msg .tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:8px;text-transform:uppercase;letter-spacing:.05em}
+.msg .tag.bad{background:#fde3d9;color:#9c3b20}
+.msg .tag.good{background:#e1e8f6;color:var(--azul)}
+.cite-btn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:8px;background:var(--grad);color:#fff;font-size:11px;font-weight:800;border:none;cursor:pointer;margin:0 2px;vertical-align:middle;transition:transform .15s}
+.cite-btn:hover{transform:scale(1.1)}
+.principios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.principio{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}
+.principio .n{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--rosa);text-transform:uppercase}
+.principio h4{font-size:14.5px;margin:6px 0;font-weight:800}
+.principio p{font-size:12.5px;color:var(--muted)}
+.alert{display:flex;gap:12px;align-items:flex-start;background:#fdf0f2;border:1px solid rgba(105,27,49,.14);border-left:5px solid var(--vino);border-radius:0 14px 14px 0;padding:16px 18px;font-size:13px;margin-top:20px}
+.alert strong{color:var(--vino)}
+.alert.blue{background:#eff3fb;border-color:rgba(61,90,150,.16);border-left-color:var(--azul)}
+.alert.blue strong{color:var(--azul)}
+
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;position:relative}
+.tl-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;position:relative;box-shadow:var(--shadow-sm)}
+.tl-item::before{content:"";position:absolute;top:-8px;left:18px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(208,90,126,.2)}
+.tl-item .yr{font-size:11px;font-weight:800;color:var(--rosa);letter-spacing:.08em}
+.tl-item h4{font-size:13.5px;font-weight:800;margin:5px 0 4px}
+.tl-item p{font-size:12px;color:var(--muted);line-height:1.5}
+
+.marquee{overflow:hidden;margin-top:26px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:10px;width:max-content;animation:scrollx 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;color:var(--azul);white-space:nowrap;display:inline-flex;gap:7px;align-items:center;box-shadow:var(--shadow-sm)}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+.area{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.area b{display:block;font-size:13px}
+.area span{font-size:11.5px;color:var(--muted)}
+
+/* ---------- Tema 1.2: cuaderno demo ---------- */
+.cuaderno-demo{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#2c4474,#3d5a96);color:#fff;padding:12px 16px}
+.win-dots{display:flex;gap:5px}
+.win-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}
+.win-dots span:first-child{background:var(--coral)}
+.win-title{font-size:11.5px;font-weight:700;opacity:.92}
+.demo-body{padding:18px}
+.demo-list{list-style:none;margin-top:10px;display:grid;gap:8px}
+.demo-list li{display:flex;align-items:center;gap:9px;background:#f6f8fc;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12px;font-weight:600}
+.demo-list .fname{color:var(--ink);font-weight:700}
+.demo-list .ftag{margin-left:auto;font-size:9.5px;background:#fdf0f4;color:var(--rosa);border-radius:999px;padding:2px 8px;font-weight:800;white-space:nowrap}
+.mini-artifact{display:inline-flex;align-items:center;gap:6px;background:#eff3fb;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;color:var(--azul);margin:4px 4px 0 0}
+.demo-text{font-size:12.5px;color:var(--muted);margin-top:12px}
+.small-list{font-size:12.5px;color:var(--muted);display:grid;gap:5px;margin-top:8px}
+.small-list li::marker{color:var(--rosa)}
+
+/* ---------- Tema 1.3: flip cards y slider ---------- */
+.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+button.flip{all:unset;box-sizing:border-box;perspective:1000px;height:178px;cursor:pointer;display:block;width:100%;border-radius:16px}
+.flip-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+button.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);padding:15px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:#fff;box-shadow:var(--shadow-sm);text-align:left}
+.flip-face .ico{font-size:21px}
+.flip-face b{font-size:13px;font-weight:800}
+.flip-face small{font-size:10px;color:var(--rosa);font-weight:700}
+.flip-face.back{transform:rotateY(180deg);background:linear-gradient(140deg,#3d5a96,#5d4f94 55%,#d05a7e);color:#fff;border:none}
+.flip-face.back b{font-size:12px}
+.flip-face.back p{font-size:11px;line-height:1.45;opacity:.95}
+.flip-face.back em{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.limits-box{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.limit-chip{background:#fff;border:1px dashed rgba(61,90,150,.35);border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--azul)}
+.limit-chip b{display:block;font-size:15px;color:var(--vino)}
+.slider-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+input[type=range]{accent-color:var(--rosa);width:100%;max-width:320px}
+.slider-out{font-size:12.5px;font-weight:700;color:var(--ink);background:#f6f8fc;border-radius:12px;padding:9px 13px;border:1px solid var(--line);flex:1;min-width:220px}
+.slider-out.bad{background:#fdf4f0;border-color:#f7cfc1;color:#9c3b20}
+
+/* ---------- Tema 1.4: semáforo ---------- */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.vs-card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;box-shadow:var(--shadow-sm)}
+.vs-card.rapida{border-top:5px solid var(--azul)}
+.vs-card.profunda{border-top:5px solid var(--coral)}
+.vs-card h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.vs-card .tagline{font-size:11px;font-weight:700;color:var(--rosa);text-transform:uppercase;letter-spacing:.08em}
+.vs-card ul{font-size:12.5px;color:var(--muted);margin-top:9px;display:grid;gap:4px}
+.vs-card ul li::marker{color:var(--rosa)}
+.semaforo-juego{margin-top:8px;display:grid;gap:12px}
+.fuente-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow-sm)}
+.fuente-item p{font-size:12.5px;line-height:1.55}
+.fuente-item p b{display:block;font-size:11px;color:var(--rosa);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.sem-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sem-opt{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.sem-opt[data-color=verde]:hover{border-color:#2e9e6b;background:#effaf4}
+.sem-opt[data-color=amarillo]:hover{border-color:#e0a800;background:#fff9e8}
+.sem-opt[data-color=rojo]:hover{border-color:#d05a7e;background:#fdf0f4}
+.sem-opt:disabled{cursor:default;opacity:.55}
+.sem-opt.elegido{border-width:2px}
+.fuente-item.ok{background:#f2fbf6;border-color:#bfe6d1}
+.fuente-item.bad{background:#fdf2f5;border-color:#f2c6d2}
+.sem-feedback{font-size:12px;font-weight:600;margin-top:9px;display:none;line-height:1.5}
+.fuente-item.ok .sem-feedback,.fuente-item.bad .sem-feedback{display:block}
+.score-line{font-size:12px;font-weight:800;color:var(--azul);margin-top:4px}
+
+/* ---------- Tema 1.5: checklist y nombres ---------- */
+.checklist{display:grid;gap:8px;margin-top:12px}
+.check-item{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:600;background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer;transition:.2s}
+.check-item:hover{border-color:rgba(208,90,126,.4)}
+.check-item input{accent-color:var(--rosa);width:17px;height:17px;margin-top:2px;flex:0 0 auto}
+.check-item.done{background:#eff8f3;border-color:#bfe6d1;color:#226b49}
+.progress-mini{height:9px;background:#e9eef7;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress-mini i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .35s}
+.msg-mini{font-size:11.5px;font-weight:700;color:var(--muted)}
+.msg-mini.ok{color:#226b49}
+.name-builder{margin-top:12px;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px}
+.name-builder label{font-size:11px;font-weight:800;color:var(--rosa);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.name-builder input{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);background:#fff;outline:none}
+.name-builder input:focus{border-color:var(--rosa);box-shadow:0 0 0 3px rgba(208,90,126,.15)}
+.name-preview{font-size:12.5px;margin-top:9px;color:var(--muted)}
+.name-preview b{color:var(--vino);font-size:14px}
+.name-preview .warn{color:#9c3b20}
+.permisos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.permiso{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;font-size:11.5px;color:var(--muted)}
+.permiso b{display:block;font-size:12.5px;color:var(--azul);margin-bottom:2px}
+.permiso.reco{border-top:4px solid var(--coral)}
+
+/* ---------- Práctica 1 ---------- */
+.practica{border-radius:28px;background:var(--grad-2);color:#fff;padding:34px;position:relative;overflow:hidden;box-shadow:0 22px 50px rgba(105,27,49,.28);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.practica::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background:radial-gradient(380px 240px at 92% 0%,rgba(255,255,255,.35),transparent 70%),radial-gradient(300px 220px at 0% 100%,rgba(255,255,255,.18),transparent 70%)}
+.practica > *{position:relative;z-index:2}
+.practica .kicker{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
+.practica h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.18;margin:12px 0 10px;font-weight:800;letter-spacing:-.6px}
+.practica p{font-size:13.5px;opacity:.94}
+.practica .steps{margin-top:14px;list-style:none;padding:0;display:grid;gap:7px;font-size:12.5px}
+.practica .steps li{display:flex;gap:9px;align-items:flex-start}
+.practica .steps li b{width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:10.5px;flex:0 0 auto;margin-top:1px}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700}
+.practica .img-slot{aspect-ratio:4/3;box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.practica .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.practica .nota{font-size:11px;opacity:.85;margin-top:12px}
+
+/* ---------- Quiz ---------- */
+.quiz-card{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:28px}
+.quiz-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.quiz-count{font-size:12px;font-weight:800;color:var(--azul);background:#eff3fb;border-radius:999px;padding:7px 14px}
+.quiz-q{border-top:1px solid var(--line);padding:20px 0}
+.quiz-q:first-of-type{border-top:none;padding-top:4px}
+.quiz-q h4{font-size:14.5px;font-weight:800;display:flex;gap:10px;align-items:flex-start;line-height:1.45;margin-bottom:11px}
+.quiz-num{width:26px;height:26px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:0 0 auto}
+.quiz-opts{display:grid;gap:8px;margin-left:36px}
+.qopt{text-align:left;background:#f8faff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:.18s;font-family:inherit}
+.qopt:hover:not(:disabled){border-color:rgba(61,90,150,.4);background:#eef3fb}
+.qopt.correct{background:#effaf4;border-color:#2e9e6b;color:#1d6a47;font-weight:800}
+.qopt.wrong{background:#fdf1f4;border-color:#d05a7e;color:#a32b52}
+.qopt:disabled{cursor:default}
+.quiz-expl{margin:10px 0 0 36px;font-size:12px;color:var(--muted);background:#f6f8fc;border-left:4px solid var(--rosa);border-radius:0 10px 10px 0;padding:10px 13px;display:none}
+.quiz-expl.show{display:block}
+.quiz-result{margin-top:18px;border-radius:16px;padding:18px 20px;background:var(--grad-soft);border:1px solid rgba(208,90,126,.25);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.quiz-result.show{display:flex}
+.quiz-result b{font-size:17px;color:var(--vino);display:block}
+.quiz-result span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- Recursos y glosario ---------- */
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.rec-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);transition:.2s;color:var(--ink)}
+.rec-card:hover{transform:translateY(-3px);border-color:rgba(232,117,92,.45);box-shadow:var(--shadow)}
+.rec-card .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.rec-card b{font-size:13.5px;font-weight:800;line-height:1.35}
+.rec-card span{font-size:11.5px;color:var(--muted)}
+.rec-card .linkline{font-size:11.5px;font-weight:700;color:var(--azul);word-break:break-word}
+.glosario-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.glo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow-sm)}
+.glo b{display:block;font-size:12.5px;color:var(--azul);margin-bottom:3px;font-weight:800}
+.glo span{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* ---------- Footer ---------- */
+.site-footer{background:linear-gradient(135deg,#1e2a3d 0%,#3d5a96 55%,#691b31 110%);color:#fff;padding:46px 0 26px;margin-top:20px}
+.foot-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.site-footer .logo-mark{box-shadow:none}
+.site-footer b{display:block;font-size:15px;margin-bottom:4px}
+.site-footer p,.site-footer small{color:rgba(255,255,255,.72);font-size:11.5px;max-width:520px;line-height:1.6}
+.site-footer .foot-col{display:grid;gap:5px}
+.site-footer a{color:#fff;font-size:11.5px;font-weight:700;opacity:.9}
+.site-footer a:hover{opacity:1;text-decoration:underline}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:10.5px;color:rgba(255,255,255,.6)}
+
+/* ---------- Botón volver arriba y modal ---------- */
+.back-top{position:fixed;right:18px;bottom:18px;z-index:95;width:46px;height:46px;border-radius:50%;border:none;background:var(--grad);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 10px 24px rgba(208,90,126,.38);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.back-top.show{opacity:1;transform:none;pointer-events:auto}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(22,30,46,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-dialog{position:relative;z-index:2;background:#fff;border-radius:20px;max-width:520px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:26px;border-top:6px solid var(--rosa);animation:pop .25s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa)}
+.modal-dialog h4{font-size:16px;font-weight:800;margin:6px 0 8px;color:var(--vino)}
+.modal-snippet{background:#f6f8fc;border-left:4px solid var(--azul);border-radius:0 12px 12px 0;padding:13px 15px;font-size:13px;color:var(--ink);margin:10px 0}
+.modal-source{font-size:11.5px;color:var(--muted)}
+.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:#f1f4f9;color:var(--ink);font-size:18px;cursor:pointer}
+.modal-close:hover{background:#fde3eb;color:var(--vino)}
+
+/* ---------- Animación de aparición ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.show{opacity:1;transform:none}
+.js .reveal[data-d="1"]{transition-delay:.08s}
+.js .reveal[data-d="2"]{transition-delay:.16s}
+.js .reveal[data-d="3"]{transition-delay:.24s}
+.js .reveal[data-d="4"]{transition-delay:.32s}
+
+/* ---------- Extras del blog ---------- */
+a.area{color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.area:hover{transform:translateY(-3px);border-color:rgba(208,90,126,.5);box-shadow:var(--shadow-sm)}
+.num-badge{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:0 0 auto;box-shadow:0 6px 14px rgba(208,90,126,.28)}
+.area-txt{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.h-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.h-row .icon-badge{width:42px;height:42px;font-size:19px}
+.h-row h3{margin:0}
+.compare-wrap .tab-panel{margin-top:14px}
+.tab-panel .chat-demo{margin-top:0}
+.cuaderno-demo .tabs{gap:6px}
+.cuaderno-demo .tab{padding:8px 13px;font-size:11.5px}
+.demo-body .tab-panel{margin-top:12px}
+.media-14{aspect-ratio:16/11}
+.media-practica{aspect-ratio:4/3}
+.stack{display:grid;gap:18px}
+.mb14{margin-bottom:14px}
+.mt14{margin-top:14px}
+.mt22{margin-top:22px}
+.lessons-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;font-size:12px;font-weight:700;color:var(--muted)}
+.lessons-line a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;transition:.2s}
+.lessons-line a:hover{border-color:rgba(208,90,126,.5);background:#fdf0f4}
+.kbd-tip{display:inline-block;font-size:11.5px;font-weight:700;color:var(--vino);background:#fdf0f2;border:1px dashed rgba(105,27,49,.3);border-radius:10px;padding:8px 12px;margin-top:12px;line-height:1.55}
+.mark{background:linear-gradient(transparent 62%,rgba(232,117,92,.28) 0);font-weight:700}
+.demo-body .msg{font-size:12px;max-width:96%}
+.demo-body .msg .tag{font-size:9.5px}
+.fuente-item p b.case{display:block;font-size:11px;color:var(--rosa);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-top:10px;box-shadow:var(--shadow-sm)}
+details.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-size:13px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";width:24px;height:24px;border-radius:50%;background:#fdf0f4;color:var(--rosa);display:grid;place-items:center;font-size:15px;font-weight:800;flex:0 0 auto}
+details.faq[open] summary::after{content:"–";background:var(--grad);color:#fff}
+details.faq .faq-body{font-size:12.5px;color:var(--muted);padding:0 0 14px;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:620px){
+  .h-row{flex-wrap:wrap}
+  .hero-cta .btn{width:100%}
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:960px){
+  .hero-grid,.split,.split.wide-left,.practica{grid-template-columns:1fr}
+  .hero{padding-top:124px}
+  .stats{grid-template-columns:repeat(2,auto);gap:16px 30px}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .principios,.areas-grid,.rec-grid{grid-template-columns:repeat(2,1fr)}
+  .flip-grid{grid-template-columns:repeat(2,1fr)}
+  .glosario-grid{grid-template-columns:repeat(2,1fr)}
+  .menu-btn{display:inline-grid;place-items:center}
+  .menu{position:absolute;top:64px;right:4vw;left:4vw;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px;display:none;flex-direction:column;align-items:stretch;gap:4px}
+  .menu.open{display:flex}
+  .menu a{padding:11px 14px;border-radius:11px}
+  .float-chip{display:none}
+  .practica .img-slot{max-width:560px}
+}
+@media (max-width:620px){
+  section{padding:62px 0}
+  .nav-cta{display:none}
+  .principios,.areas-grid,.rec-grid,.flip-grid,.glosario-grid,.vs-grid,.timeline{grid-template-columns:1fr}
+  .permisos-grid{grid-template-columns:1fr}
+  .quiz-opts,.quiz-expl{margin-left:0}
+  .quiz-card{padding:20px}
+  .practica{padding:24px 20px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{letter-spacing:-1px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+
+/* =========================================================
+   EXTRAS UNIDAD 2 · Chat fundamentado, modo agente y voz
+   ========================================================= */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:5px}
+.info-card .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.info-card b{font-size:13.5px;font-weight:800;line-height:1.35}
+.info-card p{font-size:12px;color:var(--muted);line-height:1.55}
+.info-card .check{font-size:11.5px;font-weight:700;color:var(--azul);line-height:1.5}
+.info-card .warn{font-size:11.5px;font-weight:700;color:var(--vino);line-height:1.5}
+.info-card .big-ico{font-size:22px;line-height:1}
+
+/* ---------- Constructor de pregunta ---------- */
+.builder{display:grid;gap:13px;margin-top:12px}
+.part-chips{display:flex;flex-wrap:wrap;gap:8px}
+.part-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.part-chip:hover{border-color:rgba(61,90,150,.4);color:var(--azul)}
+.part-chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(208,90,126,.28)}
+.part-chip .tick{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:9px;line-height:1;flex:0 0 auto}
+.part-chip.active .tick{background:#fff;color:var(--rosa);border-color:#fff}
+.builder-preview{background:#f6f8fc;border:1px solid var(--line);border-left:5px solid var(--azul);border-radius:0 14px 14px 0;padding:16px 18px;font-size:14.5px;font-weight:700;line-height:1.55;color:var(--ink);min-height:86px}
+.builder-preview .q{color:var(--vino)}
+.builder-preview .miss{color:#a32b52;font-weight:800}
+.builder-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.pill-state{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;transition:.2s}
+.pill-state.ok{background:#eff8f3;color:#1d6a47;border:1px solid #bfe6d1}
+.pill-state.warn{background:#fdf2f5;color:#a32b52;border:1px solid #f2c6d2}
+.builder-tip{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ---------- Configurador del chat ---------- */
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.opt-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);min-width:128px}
+.opt-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s}
+.opt-btn:hover{border-color:rgba(61,90,150,.4);background:#f4f7fc}
+.opt-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(208,90,126,.28)}
+.opt-btn.guia-on{background:linear-gradient(110deg,#3d5a96,#d05a7e);color:#fff;border-color:transparent}
+.instr-list{display:grid;gap:7px;margin-top:12px}
+.instr-item{display:flex;align-items:flex-start;gap:9px;font-size:12px;font-weight:600;background:#f6f8fc;border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;transition:.2s}
+.instr-item:hover{border-color:rgba(208,90,126,.4)}
+.instr-item input{accent-color:var(--rosa);width:16px;height:16px;margin-top:1px;flex:0 0 auto}
+.instr-item.on{background:#fdf4f7;border-color:rgba(208,90,126,.35)}
+.cfg-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
+.cfg-chip{background:#eff3fb;border:1px solid rgba(61,90,150,.18);color:var(--azul);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800}
+.cfg-chip.pink{background:#fdf0f4;border-color:rgba(208,90,126,.22);color:var(--rosa)}
+.cfg-chip.vino{background:#faf1f3;border-color:rgba(105,27,49,.18);color:var(--vino)}
+.cfg-chip.gray{background:#f4f6fb;border-color:var(--line);color:var(--muted)}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preset-btn{border:1px dashed rgba(105,27,49,.35);background:#fdf7f8;border-radius:12px;padding:8px 12px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--vino);cursor:pointer;transition:.2s}
+.preset-btn:hover{background:#f9e6ec;border-style:solid;transform:translateY(-1px)}
+.cfg-demo{margin-top:0}
+.cfg-demo .msg{max-width:100%}
+.typing-note{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);margin-bottom:8px}
+
+/* ---------- Juego del agente ---------- */
+.juego-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow-sm);transition:.2s}
+.juego-item p{font-size:12.5px;line-height:1.55}
+.juego-item p b{display:block;font-size:11px;color:var(--rosa);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.juego-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.juego-opt{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.juego-opt[data-eleccion="delegar"]:hover:not(:disabled){border-color:#2e9e6b;background:#effaf4}
+.juego-opt[data-eleccion="manual"]:hover:not(:disabled){border-color:#3d5a96;background:#eff3fb}
+.juego-opt:disabled{cursor:default;opacity:.55}
+.juego-opt.elegido{border-width:2px}
+.juego-item.ok{background:#f2fbf6;border-color:#bfe6d1}
+.juego-item.bad{background:#fdf2f5;border-color:#f2c6d2}
+.juego-feedback{font-size:12px;font-weight:600;margin-top:9px;display:none;line-height:1.5}
+.juego-item.ok .juego-feedback,.juego-item.bad .juego-feedback{display:block}
+
+/* ---------- Supervisor en 3 momentos ---------- */
+.superv-step{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.superv-step:first-child{border-top:none;padding-top:2px}
+.superv-num{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.superv-step b{font-size:12.5px;display:block}
+.superv-step p{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+
+/* ---------- Teléfono / voz ---------- */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(280px,100%);background:linear-gradient(160deg,#2c4474,#3d5a96 55%,#691b31);border-radius:38px;padding:11px;box-shadow:0 20px 44px rgba(30,42,61,.26);position:relative}
+.phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:17px;border-radius:999px;background:#1e2a3d;z-index:3}
+.phone-screen{background:#fff;border-radius:28px;overflow:hidden;min-height:408px;display:flex;flex-direction:column}
+.phone-top{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;color:var(--azul);background:#f4f7fc;border-bottom:1px solid var(--line);padding:27px 14px 9px}
+.phone-top .dotp{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:0 0 auto}
+.phone-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.phone-bubble{font-size:11.5px;line-height:1.5;padding:10px 12px;border-radius:14px;max-width:96%}
+.phone-bubble.user{align-self:flex-end;background:var(--azul);color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.phone-bubble.bot{align-self:flex-start;background:#f6f8fc;border:1px solid var(--line);border-left:4px solid var(--coral);color:var(--ink);border-bottom-left-radius:4px}
+.phone-bubble.bot .tag{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:7px;text-transform:uppercase;letter-spacing:.05em;background:#e1e8f6;color:var(--azul)}
+.phone-bubble[hidden]{display:none}
+.phone-hint{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.45;min-height:30px}
+.mic-btn{margin:2px auto 0;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;background:var(--grad);color:#fff;font-size:23px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(208,90,126,.38);transition:transform .2s,box-shadow .2s}
+.mic-btn:hover:not(:disabled){transform:scale(1.06)}
+.mic-btn:disabled{opacity:.85;cursor:wait}
+.phone.listening .mic-btn{animation:pulseMic 1s ease-in-out infinite}
+@keyframes pulseMic{50%{box-shadow:0 0 0 12px rgba(208,90,126,.18),0 10px 24px rgba(208,90,126,.38)}}
+.wave{display:none;align-items:flex-end;justify-content:center;gap:4px;height:26px}
+.phone.listening .wave{display:flex}
+.wave i{display:block;width:4px;height:8px;border-radius:99px;background:var(--grad);animation:wavebar .8s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+@keyframes wavebar{50%{height:24px}}
+.voz-uso{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:4px}
+.voz-uso .tag{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--rosa)}
+.voz-uso b{font-size:13px;font-weight:800}
+.voz-uso p{font-size:11.5px;color:var(--muted);line-height:1.5}
+.voz-uso .do{color:#1d6a47;font-weight:700}
+.voz-uso .don{color:var(--vino);font-weight:700}
+.quote-band{background:linear-gradient(110deg,#3d5a96,#d05a7e 60%,#e8755c);color:#fff;border-radius:18px;padding:20px 22px;font-size:13.5px;font-weight:700;line-height:1.55;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(61,90,150,.22)}
+.quote-band::before{content:"“";position:absolute;right:16px;top:-14px;font-size:96px;opacity:.16;font-weight:800;line-height:1}
+.quote-band small{display:block;margin-top:6px;font-size:10.5px;font-weight:800;opacity:.86;letter-spacing:.06em;text-transform:uppercase}
+.badge-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge-soft{display:inline-flex;align-items:center;gap:6px;background:#f4f6fb;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;color:var(--azul)}
+.badge-soft.pink{background:#fdf0f4;border-color:rgba(208,90,126,.25);color:var(--rosa)}
+
+@media (max-width:960px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .grid-4,.grid-2{grid-template-columns:1fr}
+  .opt-label{min-width:100%}
+  .part-chip{font-size:11.5px;padding:8px 12px}
+  .builder-preview{font-size:13.5px}
+}
+
+/* =========================================================
+   EXTRAS UNIDAD 3 · Creación de contenidos en Estudio, revisión y exportación
+   ========================================================= */
+
+/* ---------- Selector y reproductor de audio (3.1) ---------- */
+.audio-opt-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.audio-opt{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-family:inherit;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.audio-opt:hover{border-color:rgba(61,90,150,.4);color:var(--azul)}
+.audio-opt.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(208,90,126,.28)}
+.audio-player{margin-top:16px;background:linear-gradient(150deg,#2c4474,#3d5a96 55%,#691b31);border-radius:20px;padding:18px 18px 16px;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(44,68,116,.28)}
+.audio-player::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.audio-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:2;flex-wrap:wrap}
+.audio-title{font-size:15px;font-weight:800}
+.audio-tone{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.audio-wave{display:flex;align-items:center;gap:4px;height:54px;margin:14px 0 10px;position:relative;z-index:2}
+.audio-wave i{display:block;flex:1;min-width:3px;height:30%;border-radius:99px;background:linear-gradient(180deg,#ffd9cf,#ffffff);opacity:.78;transition:height .3s}
+.audio-player.playing .audio-wave i{animation:audioBar .9s ease-in-out infinite}
+.audio-wave i:nth-child(2n){animation-delay:.12s}
+.audio-wave i:nth-child(3n){animation-delay:.24s}
+.audio-wave i:nth-child(5n){animation-delay:.36s}
+.audio-wave i:nth-child(7n){animation-delay:.48s}
+@keyframes audioBar{50%{height:92%;opacity:1}}
+.audio-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.audio-play{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;background:#fff;color:var(--vino);font-family:inherit;font-size:12px;font-weight:800;padding:10px 16px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.2);transition:transform .2s}
+.audio-play:hover{transform:translateY(-2px)}
+.audio-note{font-size:11px;opacity:.9;line-height:1.45;flex:1;min-width:170px}
+.audio-info{margin-top:14px;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.audio-info .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.audio-info p{font-size:12.5px;line-height:1.55;color:var(--ink)}
+.audio-info .prompt{font-size:12px;font-weight:700;color:var(--vino);background:#fdf0f4;border-left:4px solid var(--coral);border-radius:0 10px 10px 0;padding:9px 12px;line-height:1.5}
+
+/* ---------- Selector de audiencia (3.2) ---------- */
+.aud-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.aud-btn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 14px;font-family:inherit;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s;text-align:left;flex:1 1 150px;display:flex;flex-direction:column;gap:2px}
+.aud-btn small{font-weight:700;font-size:10.5px;color:var(--muted)}
+.aud-btn:hover{border-color:rgba(208,90,126,.45);background:#fdf7f9}
+.aud-btn.active{background:var(--grad-2);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(105,27,49,.25)}
+.aud-btn.active small{color:#ffe8de}
+.aud-out{margin-top:14px;background:#f6f8fc;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.aud-out .aud-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.aud-out .aud-head b{font-size:14px;color:var(--vino);line-height:1.35}
+.aud-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.aud-list li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.aud-list li::before{content:"▸";color:var(--rosa);font-weight:800;flex:0 0 auto}
+.aud-tip{margin-top:11px;font-size:12px;font-weight:700;color:var(--azul);background:#eff3fb;border-radius:10px;padding:9px 12px;line-height:1.5}
+
+/* ---------- Formatos de exportación (3.5) ---------- */
+.export-list{display:grid;gap:8px;margin-top:10px}
+.export-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px}
+.export-row b{flex:0 0 118px;font-size:12.5px;color:var(--ink)}
+.export-row .fmt{background:var(--grad);color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.export-row em{font-style:normal;color:var(--muted);font-weight:600;flex:1;min-width:140px;line-height:1.45}
+
+/* ---------- Varios ---------- */
+.plan-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.plan-step{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px dashed rgba(105,27,49,.3);border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:800;color:var(--vino)}
+.plan-step span{width:19px;height:19px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:10px;flex:0 0 auto}
+.flow-note{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:10px}
+.video-panel p{font-size:13px;line-height:1.6;color:var(--ink);margin-top:10px}
+.video-panel .small-list{margin-top:8px}
+.mt10{margin-top:10px}
+.mt18{margin-top:18px}
+@media (max-width:620px){
+  .export-row b{flex-basis:100%}
+  .audio-head{flex-direction:column;align-items:flex-start}
+}
+
+/* ==== TEORIA, EJEMPLOS Y CASOS ==== */
+.subhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:36px 0 6px}
+.subhead .kicker{margin:0}
+.subhead h3{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:800;letter-spacing:-.4px;line-height:1.25;margin:0}
+.sublead{color:var(--muted);font-size:13.5px;max-width:880px;margin-bottom:14px}
+.teoria-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.teoria-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);position:relative}
+.teoria-card .num{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 9px;border-radius:999px;background:#eff3fb;color:var(--azul);font-size:10px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}
+.teoria-card h4{font-size:14px;font-weight:800;line-height:1.35;margin:0 0 6px}
+.teoria-card p{font-size:12.5px;line-height:1.62;color:var(--muted)}
+.teoria-card p + p{margin-top:6px}
+.teoria-card ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:12.5px;line-height:1.56;color:var(--muted)}
+.teoria-card li::marker{color:var(--rosa)}
+.teoria-card strong{color:var(--ink)}
+.teoria-card.alt{background:#f7f9fd}
+.teoria-card.pink{background:#fdf7f9}
+.teoria-card.warm{background:#fffaf7}
+.ejemplo{display:grid;grid-template-columns:auto 1fr;gap:14px;background:linear-gradient(120deg,#eff3fb,#fdf0f4 60%,#fff3ee);border:1px solid #e6dfef;border-radius:18px;padding:18px 20px;margin-top:16px}
+.ejemplo .ico{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow-sm)}
+.ejemplo .k{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--rosa);display:block;margin-bottom:3px}
+.ejemplo h4{font-size:14px;font-weight:800;margin:0 0 5px;color:var(--vino);line-height:1.35}
+.ejemplo p{font-size:12.5px;line-height:1.62;color:var(--ink)}
+.ejemplo p + p{margin-top:6px}
+.ejemplo .aprende{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(105,27,49,.2);font-size:12px;font-weight:700;color:var(--azul);line-height:1.55}
+.mini-caso{background:#fff;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:0 16px 16px 0;padding:16px 18px;margin-top:16px;box-shadow:var(--shadow-sm)}
+.mini-caso .k{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:3px}
+.mini-caso h4{font-size:14px;font-weight:800;margin:0 0 5px}
+.mini-caso p{font-size:12.5px;line-height:1.62;color:var(--muted)}
+.mini-caso p b{color:var(--ink)}
+.mini-caso .res{display:inline-block;margin-top:8px;background:#eff8f3;color:#1d6a47;border:1px solid #bfe6d1;border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:700;line-height:1.5}
+.caso-hero{background:linear-gradient(135deg,#2c4474,#3d5a96 48%,#691b31);color:#fff;border-radius:26px;padding:28px 30px;box-shadow:0 20px 46px rgba(44,68,116,.3);display:grid;grid-template-columns:1fr 1.04fr;gap:26px;align-items:start;position:relative;overflow:hidden}
+.caso-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(360px 240px at 96% 0%,rgba(232,117,92,.4),transparent 68%),radial-gradient(300px 220px at 0% 100%,rgba(208,90,126,.34),transparent 70%);pointer-events:none}
+.caso-hero > *{position:relative;z-index:2}
+.caso-hero .kicker{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.caso-hero h3{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:800;line-height:1.2;margin:12px 0 8px;letter-spacing:-.5px}
+.caso-hero p{font-size:13px;line-height:1.62;color:rgba(255,255,255,.92)}
+.caso-hero .meta-caso{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.caso-hero .meta-caso span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+.caso-hero ol.pasos{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:paso}
+.caso-hero ol.pasos li{counter-increment:paso;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 12px;font-size:12.3px;line-height:1.5}
+.caso-hero ol.pasos li::before{content:counter(paso);flex:0 0 22px;height:22px;border-radius:50%;background:#fff;color:var(--vino);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.caso-resultado{margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:13px;padding:12px 14px;font-size:12.3px;line-height:1.55}
+.caso-resultado b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;color:#ffd9cf}
+.casos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.caso-mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px}
+.caso-mini .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.caso-mini h4{font-size:13.5px;font-weight:800;line-height:1.35;margin:0}
+.caso-mini p{font-size:12px;line-height:1.58;color:var(--muted)}
+.caso-mini p b{color:var(--ink)}
+.caso-mini .res{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:#1d6a47;line-height:1.5}
+.caso-sec{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:var(--shadow-sm);margin-top:22px;align-items:start}
+.caso-sec h3{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:800;line-height:1.25;margin:10px 0 8px;letter-spacing:-.3px}
+.caso-sec p{font-size:13px;line-height:1.62;color:var(--muted)}
+.caso-sec ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:paso2}
+.caso-sec ol li{counter-increment:paso2;display:flex;gap:10px;align-items:flex-start;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.3px;line-height:1.5;color:var(--ink)}
+.caso-sec ol li::before{content:counter(paso2);flex:0 0 22px;height:22px;border-radius:50%;background:var(--grad);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.tabla-guia{width:100%;border-collapse:collapse;margin-top:14px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);font-size:12px}
+.tabla-guia th{background:#3d5a96;color:#fff;text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.tabla-guia td{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top;color:var(--muted)}
+.tabla-guia td:first-child{color:var(--ink);font-weight:700}
+.tabla-guia tr:last-child td{border-bottom:none}
+.tabla-guia tr:nth-child(even) td{background:#f9fafd}
+.plantillas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.plantilla{background:#fff;border:1px dashed rgba(61,90,150,.35);border-radius:14px;padding:14px 16px}
+.plantilla b{display:block;font-size:12.5px;color:var(--azul);margin-bottom:3px}
+.plantilla span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.plantilla em{display:block;font-style:normal;margin-top:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--rosa)}
+@media (max-width:960px){
+  .caso-hero,.caso-sec{grid-template-columns:1fr}
+  .casos-grid,.plantillas-grid{grid-template-columns:repeat(2,1fr)}
+  .teoria-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .casos-grid,.plantillas-grid{grid-template-columns:1fr}
+  .ejemplo{grid-template-columns:1fr}
+  .tabla-guia{font-size:11px}
+  .tabla-guia th,.tabla-guia td{padding:8px 9px}
+  .caso-hero{padding:22px 18px}
+}
+
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#inicio" aria-label="Asistente de documentos con IA, Unidad 3">
+      <span class="logo-mark">IA</span>
+      <span class="brand-text">Asistente de documentos con IA<small>ICATHI 4.0 · Unidad 3</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Secciones de la Unidad 3">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#tema1">3.1 Audio</a>
+      <a href="#tema2">3.2 Formatos</a>
+      <a href="#tema3">3.3 Materiales</a>
+      <a href="#tema4">3.4 Video</a>
+      <a href="#tema5">3.5 Exportar</a>
+      <a href="#casos">Casos</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> Unidad 3 · Asistente de documentos con IA</span>
+      <h1>Crea, revisa y exporta:<br><span class="grad-text">tus fuentes hechas entregables</span></h1>
+      <p class="lead">El panel de Estudio transforma lo que entiendes en productos de trabajo: audios, presentaciones, informes, mapas mentales, tarjetas, cuestionarios, infografías, tablas y videos. Todos conservan la trazabilidad hacia tus fuentes… y ninguno sale listo sin revisión.</p>
+      <div class="meta">
+        <span>⏱ 10 horas</span>
+        <span>📚 5 temas</span>
+        <span>🧩 Quiz y cuestionario</span>
+        <span>🎬 9 formatos en Estudio</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tema1">Empezar por el Tema 3.1 →</a>
+        <a class="btn btn-ghost" href="#quiz">Ponerme a prueba</a>
+        <a class="btn btn-ghost" href="#casos">Casos prácticos</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" data-d="1">
+      <div class="img-slot hero-img">
+        <img src="../img/hero_unidad3.png" alt="Panel de Estudio con un mosaico de entregables: audio, presentación, informe, mapa mental, tarjetas, cuestionario, infografía y video" onload="this.closest('.img-slot').classList.add('has-img')" onerror="this.remove()">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración del panel de Estudio con ocho entregables generados desde el cuaderno">
+            <defs>
+              <linearGradient id="u3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+              <linearGradient id="u3grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="440" fill="url(#u3bg)"/>
+            <circle cx="566" cy="56" r="132" fill="#ffffff" opacity=".11"/>
+            <circle cx="56" cy="402" r="150" fill="#ffffff" opacity=".08"/>
+            <circle cx="606" cy="396" r="72" fill="#ffffff" opacity=".12"/>
+            <rect x="36" y="40" width="568" height="364" rx="24" fill="#ffffff" opacity=".97"/>
+            <path d="M36 64a24 24 0 0 1 24-24h520a24 24 0 0 1 24 24v26H36z" fill="#2c4474"/>
+            <circle cx="62" cy="66" r="6" fill="#e8755c"/><circle cx="82" cy="66" r="6" fill="#ffffff" opacity=".5"/><circle cx="102" cy="66" r="6" fill="#ffffff" opacity=".5"/>
+            <rect x="132" y="58" width="176" height="16" rx="8" fill="#ffffff" opacity=".22"/>
+            <circle cx="572" cy="66" r="8" fill="#ffffff" opacity=".3"/>
+            <!-- Tile 1: audio -->
+            <rect x="56" y="104" width="132" height="108" rx="14" fill="#eef3fb"/>
+            <rect x="70" y="116" width="46" height="8" rx="4" fill="#3d5a96" opacity=".7"/>
+            <rect x="74" y="152" width="5" height="18" rx="2.5" fill="#3d5a96"/><rect x="84" y="136" width="5" height="34" rx="2.5" fill="#d05a7e"/><rect x="94" y="124" width="5" height="46" rx="2.5" fill="#e8755c"/><rect x="104" y="142" width="5" height="28" rx="2.5" fill="#3d5a96"/><rect x="114" y="130" width="5" height="40" rx="2.5" fill="#d05a7e"/><rect x="124" y="148" width="5" height="22" rx="2.5" fill="#e8755c"/><rect x="134" y="156" width="5" height="14" rx="2.5" fill="#3d5a96"/>
+            <circle cx="166" cy="122" r="9" fill="#e8755c"/><path d="M163 118l7 4l-7 4z" fill="#ffffff"/>
+            <rect x="70" y="186" width="72" height="7" rx="3.5" fill="#3d5a96" opacity=".4"/>
+            <rect x="70" y="198" width="46" height="5" rx="2.5" fill="#3d5a96" opacity=".25"/>
+            <!-- Tile 2: presentación -->
+            <rect x="200" y="104" width="132" height="108" rx="14" fill="#fdf2f5"/>
+            <rect x="214" y="118" width="104" height="58" rx="8" fill="#ffffff" stroke="#f0d5de"/>
+            <rect x="226" y="146" width="10" height="22" rx="2" fill="#3d5a96"/><rect x="242" y="136" width="10" height="32" rx="2" fill="#d05a7e"/><rect x="258" y="140" width="10" height="28" rx="2" fill="#e8755c"/><rect x="274" y="128" width="10" height="40" rx="2" fill="#3d5a96" opacity=".7"/>
+            <rect x="214" y="186" width="70" height="7" rx="3.5" fill="#3d5a96" opacity=".4"/>
+            <rect x="214" y="198" width="46" height="5" rx="2.5" fill="#3d5a96" opacity=".25"/>
+            <!-- Tile 3: informe -->
+            <rect x="344" y="104" width="132" height="108" rx="14" fill="#fff3ee"/>
+            <rect x="358" y="116" width="102" height="82" rx="8" fill="#ffffff" stroke="#f2d9cf"/>
+            <rect x="370" y="130" width="60" height="6" rx="3" fill="#3d5a96" opacity=".6"/>
+            <rect x="370" y="142" width="78" height="5" rx="2.5" fill="#3d5a96" opacity=".35"/>
+            <rect x="370" y="153" width="64" height="5" rx="2.5" fill="#3d5a96" opacity=".35"/>
+            <circle cx="374" cy="176" r="8" fill="#2e9e6b"/><path d="M370 176l3 3l6-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="388" y="172" width="56" height="6" rx="3" fill="#3d5a96" opacity=".35"/>
+            <!-- Tile 4: mapa mental -->
+            <rect x="488" y="104" width="132" height="108" rx="14" fill="#f7f9fd"/>
+            <path d="M554 156L520 130M554 156L590 130M554 156L520 186M554 156L590 186" stroke="#9aa9c7" stroke-width="2" fill="none"/>
+            <circle cx="520" cy="130" r="6" fill="#3d5a96"/><circle cx="590" cy="130" r="6" fill="#d05a7e"/><circle cx="520" cy="186" r="6" fill="#e8755c"/><circle cx="590" cy="186" r="6" fill="#3d5a96"/>
+            <circle cx="554" cy="156" r="14" fill="url(#u3grad)"/>
+            <circle cx="554" cy="156" r="5" fill="#ffffff" opacity=".9"/>
+            <rect x="520" y="198" width="68" height="5" rx="2.5" fill="#3d5a96" opacity=".25"/>
+            <!-- Tile 5: tarjetas -->
+            <rect x="56" y="224" width="132" height="108" rx="14" fill="#f7f9fd"/>
+            <rect x="72" y="244" width="62" height="58" rx="8" fill="#ffffff" stroke="#dbe3ef"/>
+            <rect x="100" y="258" width="62" height="58" rx="8" fill="#ffffff" stroke="#d05a7e"/>
+            <rect x="110" y="272" width="36" height="5" rx="2.5" fill="#d05a7e" opacity=".6"/>
+            <rect x="110" y="284" width="44" height="5" rx="2.5" fill="#3d5a96" opacity=".3"/>
+            <rect x="110" y="295" width="30" height="5" rx="2.5" fill="#3d5a96" opacity=".3"/>
+            <!-- Tile 6: cuestionario -->
+            <rect x="200" y="224" width="132" height="108" rx="14" fill="#eef3fb"/>
+            <circle cx="226" cy="256" r="11" fill="#2e9e6b"/><path d="M220 256l4 4l8-8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="246" y="250" width="64" height="7" rx="3.5" fill="#3d5a96" opacity=".5"/><rect x="246" y="262" width="44" height="5" rx="2.5" fill="#3d5a96" opacity=".3"/>
+            <circle cx="226" cy="288" r="11" fill="#d05a7e"/><path d="M221 283l10 10M231 283l-10 10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <rect x="246" y="282" width="58" height="7" rx="3.5" fill="#3d5a96" opacity=".5"/><rect x="246" y="294" width="38" height="5" rx="2.5" fill="#3d5a96" opacity=".3"/>
+            <rect x="214" y="312" width="92" height="8" rx="4" fill="#3d5a96" opacity=".2"/>
+            <!-- Tile 7: infografía -->
+            <rect x="344" y="224" width="132" height="108" rx="14" fill="#fdf2f5"/>
+            <rect x="364" y="282" width="12" height="30" rx="3" fill="#3d5a96"/><rect x="382" y="262" width="12" height="50" rx="3" fill="#d05a7e"/><rect x="400" y="290" width="12" height="22" rx="3" fill="#e8755c"/><rect x="418" y="270" width="12" height="42" rx="3" fill="#3d5a96" opacity=".7"/><rect x="436" y="278" width="12" height="34" rx="3" fill="#d05a7e" opacity=".7"/>
+            <rect x="362" y="320" width="98" height="5" rx="2.5" fill="#3d5a96" opacity=".25"/>
+            <rect x="362" y="240" width="52" height="7" rx="3.5" fill="#3d5a96" opacity=".45"/>
+            <!-- Tile 8: video -->
+            <rect x="488" y="224" width="132" height="108" rx="14" fill="#fff3ee"/>
+            <rect x="502" y="238" width="104" height="62" rx="10" fill="#3d5a96"/>
+            <circle cx="554" cy="269" r="16" fill="#ffffff" opacity=".95"/><path d="M549 260l14 9l-14 9z" fill="#d05a7e"/>
+            <rect x="502" y="310" width="76" height="6" rx="3" fill="#3d5a96" opacity=".4"/>
+            <rect x="502" y="321" width="46" height="5" rx="2.5" fill="#3d5a96" opacity=".25"/>
+            <!-- Barra inferior -->
+            <rect x="56" y="348" width="526" height="34" rx="12" fill="#eff3fb"/>
+            <circle cx="76" cy="365" r="9" fill="#2e9e6b"/><path d="M71 365l4 4l7-7" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="94" y="361" width="150" height="7" rx="3.5" fill="#3d5a96" opacity=".45"/>
+            <rect x="392" y="361" width="170" height="7" rx="3.5" fill="#e1e8f3"/>
+            <rect x="392" y="361" width="118" height="7" rx="3.5" fill="url(#u3grad)"/>
+            <g fill="#ffffff" opacity=".92">
+              <path d="M604 112l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/>
+              <path d="M30 132l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+        <span class="cap sin-img">Panel de Estudio: un cuaderno, muchos entregables</span>
+        <span class="cap con-img">Todos salen de las mismas fuentes y conservan sus citas</span>
+      </div>
+      <div class="float-chip chip1"><span>🎛️</span><div><small>Panel de Estudio</small>9 formatos</div></div>
+      <div class="float-chip chip2"><span>🔗</span><div><small>Trazabilidad</small>Cada dato cita su fuente</div></div>
+      <div class="float-chip chip3"><span>📤</span><div><small>Revisa y exporta</small>PDF · PPTX · Sheets</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RUTA DE APRENDIZAJE ===================== -->
+<section id="ruta" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tu ruta de aprendizaje</span>
+      <h2>Cinco temas para convertir tu cuaderno en <span class="grad-text">entregables profesionales</span></h2>
+      <p>Ya sabes construir fuentes confiables e interrogar el cuaderno. La Unidad 3 abre el panel de Estudio: aquí produces los materiales, aprendes a revisarlos contra las fuentes y los exportas listos para compartir.</p>
+    </div>
+
+    <div class="areas-grid">
+      <a class="area reveal" href="#tema1">
+        <div class="num-badge">3.1</div>
+        <div><b>Resúmenes de audio y modo interactivo</b><div class="area-txt">Formatos detallado, breve, crítico y debate; escucha, descarga y preguntas durante la reproducción.</div></div>
+      </a>
+      <a class="area reveal" data-d="1" href="#tema2">
+        <div class="num-badge">3.2</div>
+        <div><b>Presentaciones, informes y mapas mentales</b><div class="area-txt">Diapositivas para presentador, informes ejecutivos e interactivos, mapas mentales y de ruta, y notas.</div></div>
+      </a>
+      <a class="area reveal" data-d="2" href="#tema3">
+        <div class="num-badge">3.3</div>
+        <div><b>Tarjetas, cuestionarios, infografías y tablas</b><div class="area-txt">Materiales de estudio y visuales: tarjetas con seguimiento, cuestionarios con explicación, infografías y tablas de datos.</div></div>
+      </a>
+      <a class="area reveal" href="#tema4">
+        <div class="num-badge">3.4</div>
+        <div><b>Videos y escenas con herramientas externas</b><div class="area-txt">Videos explicativos y breves/verticales, guion, derechos y transparencia; escenas con OpenArt y Kling 4.0.</div></div>
+      </a>
+      <a class="area reveal" data-d="1" href="#tema5">
+        <div class="num-badge">3.5</div>
+        <div><b>Revisión, edición, descarga y exportación</b><div class="area-txt">Ajustar y regenerar, revisar antes de descargar, exportar a PDF, PPTX, DOCX y Google Sheets, y organizar la entrega.</div></div>
+      </a>
+      <a class="area reveal" data-d="2" href="#quiz">
+        <div class="num-badge">✓</div>
+        <div><b>Quiz final de 10 retos</b><div class="area-txt">Comprueba lo aprendido con 10 preguntas interactivas y retroalimentación inmediata.</div></div>
+      </a>
+    </div>
+
+    <div class="alert blue reveal">
+      <div><strong>¿Cómo se evalúa la unidad?</strong> Con el cuestionario oficial de 21 preguntas y la Práctica 3 «Produce y revisa tus entregables» (individual, 2 horas, 10 evidencias), que se entrega en Moodle y vale el 80 % de la calificación de la unidad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 3.1 ===================== -->
+<section id="tema1">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 3.1</span>
+      <h2>Resúmenes de audio y modo interactivo: <span class="grad-text">escucha tu cuaderno y pregúntale</span></h2>
+      <p>El resumen de audio convierte el cuaderno en una conversación hablada. Es el formato más útil cuando el tiempo es escaso: se escucha mientras conduces, caminas u organizas el día. La clave está en elegir el tono adecuado y no confundir un resumen ameno con una fuente de datos exactos.</p>
+    </div>
+
+    <div class="split wide-left">
+      <div class="card reveal" id="audioDemo">
+        <div class="h-row">
+          <div class="icon-badge">🎚️</div>
+          <h3 class="h">Elige el formato de audio</h3>
+        </div>
+        <p class="muted" style="font-size:13px">Cada propósito pide un tono distinto. Toca un formato para ver cuándo usarlo y pulsa «Reproducir» para activar la onda:</p>
+        <div class="audio-opt-row" role="group" aria-label="Formatos de resumen de audio">
+          <button class="audio-opt" type="button" data-formato="detallado">📚 Detallado</button>
+          <button class="audio-opt active" type="button" data-formato="breve">⚡ Breve</button>
+          <button class="audio-opt" type="button" data-formato="critico">🔍 Crítico</button>
+          <button class="audio-opt" type="button" data-formato="debate">⚖️ Debate</button>
+        </div>
+
+        <div class="audio-player" id="audioPlayer">
+          <div class="audio-head">
+            <span class="audio-title" id="audioTitle">Resumen breve</span>
+            <span class="audio-tone" id="audioTone">Sintético y directo</span>
+          </div>
+          <div class="audio-wave" aria-hidden="true">
+            <i style="height:22%"></i><i style="height:46%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:88%"></i><i style="height:54%"></i><i style="height:64%"></i><i style="height:96%"></i><i style="height:44%"></i><i style="height:76%"></i><i style="height:34%"></i><i style="height:60%"></i><i style="height:82%"></i><i style="height:40%"></i><i style="height:56%"></i><i style="height:24%"></i>
+          </div>
+          <div class="audio-foot">
+            <button class="audio-play" id="audioPlay" type="button" aria-pressed="false">▶ Reproducir</button>
+            <span class="audio-note" id="audioNote">Ideal para preparar una junta: tres puntos y una recomendación.</span>
+          </div>
+        </div>
+
+        <div class="audio-info">
+          <span class="lbl">Cuándo usarlo</span>
+          <p id="audioDesc">Va a lo esencial: tres puntos y una recomendación. Úsalo para juntas, comités y consejos; envía el audio junto con el informe y una nota de tres líneas.</p>
+          <div class="prompt" id="audioPrompt">«Genera un audio breve con las cinco reglas de seguridad y una recomendación para el comité.»</div>
+        </div>
+
+        <div class="kbd-tip">🔁 <strong>Modo interactivo:</strong> durante la reproducción puedes interrumpir y hacer preguntas; responde con base en el mismo cuaderno. Úsalo para aclarar un punto o pedir un ejemplo aplicado a tu negocio.</div>
+      </div>
+
+      <div class="img-slot media-14 reveal" data-d="1">
+        <img src="../img/audio_unidad3.png" alt="Persona escuchando un resumen de audio de su cuaderno mientras revisa documentos" onload="this.closest('.img-slot').classList.add('has-img')" onerror="this.remove()">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un reproductor de audio con onda de sonido y una conversación interactiva">
+            <defs>
+              <linearGradient id="a3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+              <linearGradient id="a3grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#a3bg)"/>
+            <circle cx="580" cy="46" r="120" fill="#ffffff" opacity=".10"/>
+            <circle cx="40" cy="380" r="130" fill="#ffffff" opacity=".08"/>
+            <circle cx="606" cy="360" r="64" fill="#ffffff" opacity=".12"/>
+            <!-- Reproductor -->
+            <rect x="40" y="52" width="336" height="296" rx="22" fill="#ffffff" opacity=".96"/>
+            <rect x="68" y="80" width="128" height="11" rx="5.5" fill="#3d5a96" opacity=".8"/>
+            <rect x="68" y="100" width="78" height="7" rx="3.5" fill="#3d5a96" opacity=".32"/>
+            <circle cx="112" cy="164" r="38" fill="url(#a3grad)" opacity=".92"/>
+            <path d="M92 166a20 20 0 0 1 40 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+            <rect x="86" y="162" width="10" height="22" rx="5" fill="#ffffff"/><rect x="128" y="162" width="10" height="22" rx="5" fill="#ffffff"/>
+            <rect x="176" y="162" width="6" height="14" rx="3" fill="#3d5a96"/><rect x="188" y="150" width="6" height="26" rx="3" fill="#d05a7e"/><rect x="200" y="136" width="6" height="40" rx="3" fill="#e8755c"/><rect x="212" y="146" width="6" height="30" rx="3" fill="#3d5a96"/><rect x="224" y="124" width="6" height="48" rx="3" fill="#d05a7e"/><rect x="236" y="140" width="6" height="36" rx="3" fill="#e8755c"/><rect x="248" y="152" width="6" height="24" rx="3" fill="#3d5a96"/><rect x="260" y="128" width="6" height="44" rx="3" fill="#d05a7e"/><rect x="272" y="118" width="6" height="52" rx="3" fill="#e8755c"/><rect x="284" y="148" width="6" height="28" rx="3" fill="#3d5a96"/><rect x="296" y="136" width="6" height="40" rx="3" fill="#d05a7e"/><rect x="308" y="156" width="6" height="20" rx="3" fill="#e8755c"/><rect x="320" y="144" width="6" height="32" rx="3" fill="#3d5a96"/><rect x="332" y="158" width="6" height="16" rx="3" fill="#d05a7e"/>
+            <rect x="68" y="204" width="176" height="7" rx="3.5" fill="#3d5a96" opacity=".42"/>
+            <rect x="68" y="218" width="236" height="7" rx="3.5" fill="#3d5a96" opacity=".28"/>
+            <rect x="68" y="232" width="150" height="7" rx="3.5" fill="#3d5a96" opacity=".28"/>
+            <rect x="68" y="268" width="280" height="6" rx="3" fill="#e9eef7"/>
+            <rect x="68" y="268" width="124" height="6" rx="3" fill="url(#a3grad)"/>
+            <circle cx="192" cy="271" r="8" fill="#ffffff" stroke="#d05a7e" stroke-width="3"/>
+            <circle cx="94" cy="312" r="17" fill="url(#a3grad)"/><path d="M89 304l11 8l-11 8z" fill="#ffffff"/>
+            <rect x="122" y="305" width="128" height="8" rx="4" fill="#3d5a96" opacity=".3"/>
+            <rect x="122" y="319" width="76" height="6" rx="3" fill="#3d5a96" opacity=".2"/>
+            <!-- Conversación interactiva -->
+            <rect x="402" y="90" width="198" height="136" rx="18" fill="#ffffff" opacity=".96"/>
+            <rect x="456" y="104" width="132" height="26" rx="9" fill="#3d5a96"/>
+            <rect x="466" y="113" width="84" height="6" rx="3" fill="#ffffff" opacity=".8"/>
+            <rect x="416" y="142" width="136" height="48" rx="10" fill="#eff8f3" stroke="#bfe6d1"/>
+            <circle cx="432" cy="160" r="8" fill="#2e9e6b"/><path d="M428 160l3 3l6-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="448" y="152" width="84" height="6" rx="3" fill="#1d6a47" opacity=".55"/>
+            <rect x="448" y="164" width="60" height="5" rx="2.5" fill="#1d6a47" opacity=".32"/>
+            <rect x="416" y="206" width="152" height="8" rx="4" fill="#3d5a96" opacity=".22"/>
+            <rect x="402" y="242" width="198" height="84" rx="18" fill="#ffffff" opacity=".9"/>
+            <circle cx="430" cy="270" r="12" fill="#eef3fb"/><rect x="424" y="264" width="4" height="12" rx="2" fill="#3d5a96"/><rect x="431" y="262" width="4" height="16" rx="2" fill="#d05a7e"/>
+            <rect x="452" y="264" width="100" height="6" rx="3" fill="#3d5a96" opacity=".5"/>
+            <rect x="452" y="276" width="66" height="5" rx="2.5" fill="#3d5a96" opacity=".28"/>
+            <circle cx="430" cy="302" r="12" fill="#fdf0f4"/><path d="M426 300l4 4l6-7" fill="none" stroke="#d05a7e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="452" y="296" width="116" height="6" rx="3" fill="#3d5a96" opacity=".5"/>
+            <rect x="452" y="308" width="80" height="5" rx="2.5" fill="#3d5a96" opacity=".28"/>
+            <g fill="#ffffff" opacity=".92">
+              <path d="M604 158l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/>
+              <path d="M32 110l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+        <span class="cap sin-img">Cuatro formatos, cuatro propósitos: elige según el público</span>
+        <span class="cap con-img">Escucha tu cuaderno y pregúntale durante la reproducción</span>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">🎧</div>
+          <h3 class="h">Escucha, descarga y reutiliza</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>En la app o sin conexión:</strong> el audio se reproduce en la aplicación o se descarga para escucharlo cuando no tengas internet; en el teléfono se integra a tu día.</li>
+          <li><strong>Reutiliza lo que funciona:</strong> si un prompt produjo un buen resumen, guárdalo y úsalo con otras fuentes para mantener el mismo estilo.</li>
+          <li><strong>Modo interactivo:</strong> durante la reproducción puedes interrumpir y hacer preguntas; la conversación responde con base en el mismo cuaderno.</li>
+          <li><strong>Para capacitar:</strong> indica público y objetivo («explica el procedimiento a personal nuevo, en cinco minutos»). Los formatos crítico y debate forman criterio, no solo informan.</li>
+          <li><strong>Para comités y consejos:</strong> un audio breve con tres puntos y una recomendación prepara la conversación; el detallado queda como respaldo. Envía audio, informe y una nota de tres líneas.</li>
+        </ul>
+        <div class="kbd-tip">💡 Un audio crítico ayuda cuando las fuentes se contradicen: indica qué fuentes comparar y qué criterio debe prevalecer. El audio no resuelve la contradicción: la hace visible; la decisión se documenta en una nota con la fuente elegida y el motivo.</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">⚠️</div>
+          <h3 class="h">Límites y buenas prácticas</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Consumo por cómputo:</strong> cada audio consume parte de tu límite de uso. El saldo se renueva cada 5 horas y tiene un tope semanal.</li>
+          <li><strong>Son resúmenes:</strong> pueden simplificar, omitir matices o pronunciar mal nombres propios, siglas o cifras.</li>
+          <li><strong>Escucha antes de compartir:</strong> si el audio se usará con clientes, escucha el fragmento y corrige el texto de origen si es necesario.</li>
+          <li><strong>Cifras críticas:</strong> léelas en la fuente y compáralas con lo escuchado. Si no coinciden, regenera el audio o usa el informe escrito.</li>
+          <li><strong>No es para auditar:</strong> el audio sirve para comprender y repasar; los datos exactos se confirman en el documento.</li>
+        </ul>
+        <div class="alert" style="margin-top:16px">
+          <div><strong>Consejo:</strong> escucha el audio con la lista de cifras a la mano. Lo que suena convincente puede ser una aproximación. Un audio bien planteado es una cápsula de capacitación; un resumen ameno no sustituye al dato verificado.</div>
+        </div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 3.1</span>
+  <h3>El audio: cuatro formatos, cuatro propósitos</h3>
+</div>
+<p class="sublead reveal">El resumen de audio convierte el cuaderno en una conversación hablada. Es el formato más útil cuando el tiempo es escaso: se escucha mientras se conduce, se camina o se organiza el día. Existen distintos formatos según el propósito; la clave está en elegir el tono adecuado y en no confundir un resumen ameno con una fuente de datos exactos.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">3.1.1 – 3.1.2</span>
+    <h4>Formatos de resumen; escucha, descarga y reutilización</h4>
+    <p>Los formatos habituales son <strong>información detallada</strong> (explica con profundidad), <strong>breve</strong> (va a lo esencial), <strong>crítico</strong> (cuestiona las fuentes) y <strong>debate</strong> (presenta dos posturas). Elegir depende del uso: para una junta, el breve; para estudiar un tema complejo, el detallado; para detectar riesgos, el crítico; para comparar opciones, el debate.</p>
+    <p>El audio se puede reproducir en la aplicación o descargar para escucharlo sin conexión. En el teléfono se integra con el resto de las actividades diarias. Si un prompt produjo un buen resultado, guárdalo y reutilízalo con otras fuentes para mantener el mismo estilo de resumen.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">3.1.3 – 3.1.4</span>
+    <h4>Modo interactivo; límites y buenas prácticas</h4>
+    <p>Durante la reproducción se puede <strong>interrumpir y hacer preguntas</strong>. La conversación responde con base en el mismo cuaderno. Es útil para aclarar un punto que no quedó claro o para pedir un ejemplo aplicado al propio negocio.</p>
+    <p>Cada audio consume parte del <strong>límite de uso</strong>; el consumo se mide por cómputo y se renueva cada cinco horas, con un tope semanal. Los audios son resúmenes: pueden simplificar, omitir matices o cometer errores de pronunciación. Para datos críticos, siempre se consulta el documento. El audio sirve para comprender y repasar, no para auditar.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">3.1.5 – 3.1.6</span>
+    <h4>Audios para capacitación; errores de pronunciación y cifras</h4>
+    <p>Un audio bien planteado funciona como una <strong>cápsula de capacitación</strong>: se escucha en el traslado, antes de una tarea o durante una pausa. Para lograrlo, indica público y objetivo: «explica el procedimiento a personal nuevo, en cinco minutos». Los formatos crítico y debate son útiles para formar criterio, no solo para informar; un audio crítico obliga a comparar fuentes y reconocer riesgos antes de aplicar un procedimiento.</p>
+    <p>Los audios pueden pronunciar mal nombres propios, siglas o cifras. Antes de usarlos con clientes, escucha el fragmento y corrige el texto de origen si es necesario. Cuando una cifra es crítica, léela en la fuente y compárala con lo escuchado: si no coincide, regenera el audio o usa el informe escrito.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">3.1.7 – 3.1.8</span>
+    <h4>Audios con varias fuentes; audios para comités y consejos</h4>
+    <p>Cuando el cuaderno tiene documentos que se contradicen, un <strong>audio crítico</strong> ayuda a ver las diferencias. Indica qué fuentes comparar y qué criterio debe prevalecer. El audio no resuelve la contradicción: la hace visible; la decisión se documenta en una nota con la fuente elegida y el motivo.</p>
+    <p>Un comité tiene poco tiempo y muchas cifras. El audio breve con tres puntos y una recomendación prepara la conversación; el detallado queda como respaldo para quien quiera profundizar. Envía el audio junto con el informe y una nota de tres líneas: cada formato cumple una función distinta en la misma reunión.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">🎧</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>El audio para el comité directivo</h4>
+    <p>El comité directivo tiene 20 minutos y debe decidir sobre un nuevo proveedor. Se genera un <strong>audio breve</strong> con los tres criterios de decisión y las cifras clave. Antes de la sesión, la responsable abre las citas del cuaderno para confirmar los montos mencionados en el audio.</p>
+    <span class="aprende">💡 Qué enseña: el formato se elige según el público y el tiempo; los datos del audio se confirman en la fuente. Escucha el audio con la lista de cifras a la mano: lo que suena convincente puede ser una aproximación.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>La cifra que no coincidía</h4>
+  <p><b>Situación:</b> un audio detallado menciona una cifra de costos que, al compararla con la lista de precios original, no coincide.</p>
+  <p><b>Cómo se resuelve:</b> se lee la cifra directamente en la fuente; se corrige el texto de origen que provocaba la confusión; se regenera el audio y se vuelve a escuchar el fragmento con la lista de cifras a la mano.</p>
+  <div class="res">Resultado: el audio corregido coincide con la fuente. Si no se puede corregir, se usa el informe escrito para los datos críticos.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 3.2 ===================== -->
+<section id="tema2" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 3.2</span>
+      <h2>Presentaciones, informes y mapas mentales: <span class="grad-text">tres formatos, tres públicos</span></h2>
+      <p>La presentación lo expone, el informe lo documenta y el mapa mental lo ordena. Los tres se generan desde el cuaderno y conservan las citas. La diferencia está en la audiencia: dirección necesita conclusión primero; un informe técnico, método y evidencia; un mapa mental, relaciones claras entre conceptos.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="info-card reveal">
+        <span class="tag">Presentación</span>
+        <b>📊 Diapositivas que presentan</b>
+        <p>Puede ser una presentación detallada o una versión para presentador con notas y guion. Indica número de diapositivas, público y mensaje central.</p>
+        <span class="check">✓ Pide siempre «conclusión primero».</span>
+      </div>
+      <div class="info-card reveal" data-d="1">
+        <span class="tag">Informe</span>
+        <b>📄 Documento que documenta</b>
+        <p>Introducción, desarrollo, conclusiones y citas. El informe interactivo permite navegar por secciones y consultar datos.</p>
+        <span class="check">✓ Para dirección: 3 a 5 páginas con resumen ejecutivo.</span>
+      </div>
+      <div class="info-card reveal" data-d="2">
+        <span class="tag">Mapa mental</span>
+        <b>🗺️ Esquema que ordena</b>
+        <p>Idea central y ramas (máximo cinco elementos). El mapa de ruta ordena etapas y decisiones en el tiempo.</p>
+        <span class="check">✓ Cada rama debe tener sustento en las fuentes.</span>
+      </div>
+      <div class="info-card reveal" data-d="3">
+        <span class="tag">Notas</span>
+        <b>🗒️ Memoria del proyecto</b>
+        <p>Conservan hallazgos, acuerdos y pendientes. Una respuesta guardada mantiene sus tablas y citas activas.</p>
+        <span class="check">✓ Titúlalas con fecha: el cuaderno se lee como bitácora.</span>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal" id="audienciaDemo">
+        <div class="h-row">
+          <div class="icon-badge">🎯</div>
+          <h3 class="h">¿Para quién es tu entregable?</h3>
+        </div>
+        <p class="muted" style="font-size:13px">El público define el formato. Elige uno y mira la combinación que mejor rinde:</p>
+        <div class="aud-row" role="group" aria-label="Público del entregable">
+          <button class="aud-btn active" type="button" data-audiencia="direccion">📊 Dirección<small>Decidir y presentar</small></button>
+          <button class="aud-btn" type="button" data-audiencia="tecnico">🛠️ Equipo técnico<small>Documentar y comparar</small></button>
+          <button class="aud-btn" type="button" data-audiencia="presentador">🎤 Quien expone<small>Presentar sin leer</small></button>
+        </div>
+        <div class="aud-out" id="audienciaOut" role="status" aria-live="polite">
+          <div class="aud-head"><b>📊 Para dirección: conclusión primero</b></div>
+          <ul class="aud-list">
+            <li>Informe ejecutivo de 3 a 5 páginas con resumen ejecutivo y citas.</li>
+            <li>Presentación de 8 diapositivas con la conclusión primero.</li>
+            <li>Audio breve con tres puntos y una recomendación para preparar la junta.</li>
+          </ul>
+          <div class="aud-tip">💡 Pide «conclusión primero» y citas por sección. El informe completo queda como respaldo documental.</div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">🧭</div>
+          <h3 class="h">Cómo pedirlo bien</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Del informe a la presentación:</strong> la presentación no es el informe reducido, es otra pieza. Extrae una idea central, tres hallazgos y una recomendación; el resto queda como respaldo.</li>
+          <li><strong>Informes comparativos entre periodos:</strong> usa la misma estructura en ambos documentos y explica qué cambió, cuánto y por qué, con sustento en las fuentes.</li>
+          <li><strong>Mapas mentales para planear:</strong> pídelos con una idea central y ramas de máximo cinco elementos; las ramas sin evidencia se eliminan o se marcan como pendientes de investigación.</li>
+          <li><strong>Para dirección:</strong> un informe de tres a cinco páginas con resumen ejecutivo rinde más que veinte páginas sin jerarquía.</li>
+        </ul>
+        <div class="plan-strip" aria-label="Del informe a la presentación">
+          <span class="plan-step"><span>1</span> Idea central</span>
+          <span class="plan-step"><span>2</span> Tres hallazgos</span>
+          <span class="plan-step"><span>3</span> Una recomendación</span>
+        </div>
+        <div class="alert blue" style="margin-top:16px">
+          <div><strong>Si alguien pregunta por una cifra,</strong> abre la cita de la fuente en segundos: ambos entregables salen del mismo cuaderno y conservan la trazabilidad.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-band mt22 reveal">
+      «La presentación no es el informe reducido: es otra pieza. Del informe se extrae una idea central, tres hallazgos y una recomendación; el resto queda como respaldo.»
+      <small>Pide siempre «conclusión primero»</small>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 3.2</span>
+  <h3>Presentar, documentar y ordenar: tres formatos, tres públicos</h3>
+</div>
+<p class="sublead reveal">Tres formatos estructuran el conocimiento: la presentación lo expone, el informe lo documenta y el mapa mental lo ordena. Los tres se generan desde el cuaderno y conservan las citas. La diferencia está en la audiencia: una presentación para dirección necesita conclusión primero; un informe técnico necesita método y evidencia; un mapa mental necesita relaciones claras entre conceptos.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">3.2.1 – 3.2.2</span>
+    <h4>Presentaciones y diapositivas para presentador; informes e informes interactivos</h4>
+    <p>Se puede pedir una presentación detallada, con varias diapositivas por tema, o una versión para <strong>presentador</strong> con notas y guion; esta última ayuda a quien expone y no quiere leer la pantalla. Conviene indicar número de diapositivas, público y mensaje central: sin esos datos, la presentación sale genérica.</p>
+    <p>El <strong>informe</strong> produce un documento estructurado con introducción, desarrollo, conclusiones y citas. El <strong>informe interactivo</strong> permite navegar por secciones y consultar datos. Para dirección, un informe de tres a cinco páginas con resumen ejecutivo rinde más que veinte páginas sin jerarquía.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">3.2.3 – 3.2.4</span>
+    <h4>Mapas mentales y de ruta; notas dentro del cuaderno</h4>
+    <p>El <strong>mapa mental</strong> organiza conceptos alrededor de una idea central. El <strong>mapa de ruta</strong> ordena etapas y decisiones en el tiempo. Son útiles para planear un proyecto, explicar un proceso o detectar vacíos en la información disponible.</p>
+    <p>Las <strong>notas</strong> conservan hallazgos, acuerdos y pendientes. Una respuesta guardada mantiene tablas y citas activas. Conviene titularlas con fecha: así el cuaderno se lee como una bitácora del proyecto y no como un chat perdido.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">3.2.5 – 3.2.6</span>
+    <h4>Informes interactivos; del informe a la presentación</h4>
+    <p>El informe interactivo organiza el contenido por secciones navegables y permite consultar datos sin recorrer todo el documento. Es útil para proyectos largos y equipos que necesitan consultar partes específicas. Conviene definir una estructura fija: <strong>resumen ejecutivo, contexto, hallazgos, evidencia, riesgos y recomendaciones</strong>; facilita la lectura y la comparación entre periodos.</p>
+    <p>La presentación no es el informe reducido: es otra pieza. Del informe se extrae una <strong>idea central, tres hallazgos y una recomendación</strong>; el resto queda como respaldo. Al generar la presentación desde el mismo cuaderno, las citas se conservan: si alguien pregunta por una cifra, se abre la fuente en segundos.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">3.2.7 – 3.2.8</span>
+    <h4>Mapas mentales para planear; informes comparativos entre periodos</h4>
+    <p>Un mapa mental sirve para ordenar un proyecto antes de escribir el informe. Se pide con una idea central y ramas de máximo cinco elementos. Después de generarlo, revisa que cada rama tenga sustento en las fuentes: las ramas sin evidencia se eliminan o se marcan como pendientes de investigación.</p>
+    <p>Comparar dos periodos requiere la <strong>misma estructura</strong> en ambos documentos; si cambia el orden de las secciones, la comparación se vuelve difícil. El informe comparativo debe señalar qué cambió, cuánto y por qué, con la explicación sustentada en las fuentes y no en suposiciones.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">📽️</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>Informe y presentación del mismo proyecto</h4>
+    <p>Una consultora debe entregar los resultados de un diagnóstico. Genera un <strong>informe de cinco páginas con citas</strong> y una <strong>presentación de ocho diapositivas con la conclusión primero</strong>. Ambos salen del mismo cuaderno: la presentación se usa en la reunión y el informe queda como respaldo documental.</p>
+    <span class="aprende">💡 Qué enseña: presentación, informe y mapa mental sirven a públicos distintos y se piden con instrucciones claras. Pide siempre «conclusión primero»: es la diferencia entre un documento que se lee y uno que se abandona en la segunda página.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>El mapa mental sin sustento</h4>
+  <p><b>Situación:</b> al revisar un mapa mental generado para planear un proyecto, una de las ramas propone una acción que no aparece en ninguna fuente del cuaderno.</p>
+  <p><b>Cómo se resuelve:</b> se revisa cada rama contra las fuentes; la rama sin evidencia se elimina o se marca como pendiente de investigación antes de usarla para planear.</p>
+  <div class="res">Resultado: el mapa refleja solo lo que las fuentes sostienen y las dudas quedan visibles como pendientes, no como supuestos.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 3.3 ===================== -->
+<section id="tema3">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 3.3</span>
+      <h2>Tarjetas, cuestionarios, infografías y tablas: <span class="grad-text">materiales para aprender y comunicar</span></h2>
+      <p>Son los formatos más útiles para capacitar al equipo y para explicar datos a quienes no leerán un informe. Su riesgo principal es la apariencia de verdad: una infografía bien diseñada puede contener un dato equivocado. Por eso se revisan contra las fuentes, dato por dato.</p>
+    </div>
+
+    <h3 class="h reveal">Repaso rápido: toca cada tarjeta para ver la respuesta</h3>
+    <div class="flip-grid">
+      <button class="flip reveal" type="button" aria-pressed="false">
+        <span class="flip-inner">
+          <span class="flip-face front"><span class="ico">🃏</span><b>Tarjetas didácticas</b><small>¿Para qué sirven? · toca para girar</small></span>
+          <span class="flip-face back"><em>Respuesta</em><b>Para repasar y reforzar</b><p>Presentan pregunta y respuesta, con seguimiento de aciertos y errores para reforzar las áreas débiles. Ideales para inducción y para repasar antes de una evaluación.</p></span>
+        </span>
+      </button>
+      <button class="flip reveal" data-d="1" type="button" aria-pressed="false">
+        <span class="flip-inner">
+          <span class="flip-face front"><span class="ico">✅</span><b>Cuestionario con explicación</b><small>¿Qué lo vuelve formativo? · toca para girar</small></span>
+          <span class="flip-face back"><em>Respuesta</em><b>Cada respuesta se explica con su cita</b><p>El cuestionario evalúa comprensión; la explicación de cada respuesta con su fuente es lo que lo vuelve formativo y no solo sancionador. Revisa que cada pregunta se pueda responder con las fuentes.</p></span>
+        </span>
+      </button>
+      <button class="flip reveal" data-d="2" type="button" aria-pressed="false">
+        <span class="flip-inner">
+          <span class="flip-face front"><span class="ico">🖼️</span><b>Infografía</b><small>¿Qué se revisa antes de publicar? · toca para girar</small></span>
+          <span class="flip-face back"><em>Respuesta</em><b>Textos, cifras, unidades y nombres propios</b><p>Es el formato con más errores de texto. Revisa título por título, cifra por cifra, y comprueba que el diseño se lea bien en el canal elegido.</p></span>
+        </span>
+      </button>
+      <button class="flip reveal" data-d="3" type="button" aria-pressed="false">
+        <span class="flip-inner">
+          <span class="flip-face front"><span class="ico">🧮</span><b>Tabla de datos</b><small>¿Cuándo es confiable? · toca para girar</small></span>
+          <span class="flip-face back"><em>Respuesta</em><b>Cuando las columnas son comparables</b><p>Los totales deben coincidir con la fuente. Una tabla con datos mal alineados es más peligrosa que no tener tabla. Sirve para decidir y como anexo de un informe.</p></span>
+        </span>
+      </button>
+    </div>
+
+    <h3 class="h mt22 reveal">Cuatro formatos, cuatro revisiones clave</h3>
+    <div class="grid-4">
+      <div class="info-card reveal">
+        <span class="tag">Tarjetas didácticas</span>
+        <b>🃏 Pregunta y respuesta</b>
+        <p>Repaso activo con seguimiento de aciertos y errores; refuerzan las áreas débiles y se usan en inducción.</p>
+        <span class="check">🔎 Revisión: que la respuesta esté en la fuente.</span>
+      </div>
+      <div class="info-card reveal" data-d="1">
+        <span class="tag">Cuestionarios</span>
+        <b>✅ Evalúan comprensión</b>
+        <p>Cada pregunta tiene una sola respuesta correcta y una explicación basada en las fuentes.</p>
+        <span class="check">🔎 Revisión: que cada pregunta se responda con las fuentes y no haya ambigüedad en las opciones.</span>
+      </div>
+      <div class="info-card reveal" data-d="2">
+        <span class="tag">Infografías</span>
+        <b>🖼️ Resumen visual</b>
+        <p>Se elige estilo y orientación según el destino: pantalla, impresión o redes. Pide menos texto y más jerarquía.</p>
+        <span class="check">🔎 Revisión: títulos, cifras, unidades y nombres propios.</span>
+      </div>
+      <div class="info-card reveal" data-d="3">
+        <span class="tag">Tablas de datos</span>
+        <b>🧮 Comparar para decidir</b>
+        <p>Comparan opciones, periodos o proveedores; sirven como base para decidir y como anexo de un informe.</p>
+        <span class="check">🔎 Revisión: columnas comparables y totales que coincidan con la fuente.</span>
+      </div>
+    </div>
+
+    <div class="alert reveal" style="margin-top:20px">
+      <div><strong>La apariencia de verdad.</strong> Una infografía bien diseñada puede contener un dato equivocado. Si hay que leer párrafos, no es una infografía: es un documento. Pide menos texto y más jerarquía, y revisa siempre contra la fuente.</div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">🎨</div>
+          <h3 class="h">Infografías según el canal</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Impresa:</strong> admite más texto y detalle; aun así debe tener jerarquía clara.</li>
+          <li><strong>Digital:</strong> exige contrastes fuertes, jerarquía y pocos elementos por bloque.</li>
+          <li><strong>Antes de publicar:</strong> revisa tamaño, legibilidad en teléfono y ortografía.</li>
+          <li><strong>Errores comunes:</strong> cifras sin unidad, siglas sin explicar y textos que no caben en el espacio.</li>
+          <li><strong>Estilo y orientación:</strong> elige según el destino (pantalla, impresión o redes) antes de generar.</li>
+        </ul>
+        <div class="kbd-tip">💡 Prueba: abre la infografía en un teléfono. Si no se entiende sin hacer zoom, el diseño necesita menos texto y más jerarquía.</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">🧪</div>
+          <h3 class="h">Cuestionarios: evaluar y diagnosticar</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Miden comprensión, no memoria literal:</strong> plantea situaciones y una sola respuesta correcta sustentada en las fuentes.</li>
+          <li><strong>Opciones plausibles:</strong> las respuestas incorrectas deben ser creíbles; si dos opciones se pueden defender, reescribe o elimina la pregunta.</li>
+          <li><strong>Después de capacitar:</strong> aplica el cuestionario para comprobar si el equipo leyó el material correcto; los resultados refuerzan temas, no sancionan.</li>
+          <li><strong>Diagnóstico antes de capacitar:</strong> un cuestionario breve sin calificación revela qué sabe el equipo y ayuda a ajustar el material.</li>
+          <li><strong>Si muchas personas fallan la misma pregunta,</strong> el problema suele estar en el material o en la explicación, no en el personal.</li>
+        </ul>
+        <div class="alert blue" style="margin-top:16px">
+          <div><strong>Revisión de un cuestionario:</strong> verifica que cada pregunta se pueda responder con las fuentes, que la explicación cite el documento y que no haya ambigüedad en las opciones.</div>
+        </div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 3.3</span>
+  <h3>Aprender y comunicar: tarjetas, cuestionarios, infografías y tablas</h3>
+</div>
+<p class="sublead reveal">Este bloque produce materiales de aprendizaje y de comunicación visual. Son los formatos más útiles para capacitar al equipo y para explicar datos a personas que no leerán un informe. Su riesgo principal es la apariencia de verdad: una infografía bien diseñada puede contener un dato equivocado. Por eso se revisan contra las fuentes, dato por dato.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">3.3.1 – 3.3.2</span>
+    <h4>Tarjetas didácticas; cuestionarios con explicación</h4>
+    <p>Las tarjetas presentan una pregunta o concepto en el anverso y la respuesta en el reverso. El cuaderno puede generar un conjunto completo a partir de las fuentes. Con <strong>seguimiento de aciertos y errores</strong> permiten reforzar las áreas débiles; son ideales para inducción y para repasar antes de una evaluación.</p>
+    <p>El cuestionario evalúa comprensión y puede incluir la <strong>explicación de cada respuesta con su cita</strong>. Esa explicación es lo que lo vuelve formativo y no solo sancionador. Revisa que cada pregunta se pueda responder con las fuentes y que no haya ambigüedad en las opciones.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">3.3.3 – 3.3.4</span>
+    <h4>Infografías; tablas de datos</h4>
+    <p>La infografía resume un tema en una imagen. Se puede elegir estilo y orientación según el destino: pantalla, impresión o redes. Es el formato con más errores de texto: antes de publicarla, revisa títulos, cifras, unidades y nombres propios.</p>
+    <p>Las tablas comparan opciones, periodos o proveedores; sirven como base para decidir y como anexo de un informe. Verifica que las columnas sean comparables y que los totales coincidan con la fuente. Una tabla con datos mal alineados es más peligrosa que no tener tabla.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">3.3.5 – 3.3.6</span>
+    <h4>Diseño de cuestionarios; infografías según el canal</h4>
+    <p>Un buen cuestionario mide <strong>comprensión, no memoria literal</strong>. Las preguntas deben plantear situaciones y admitir una sola respuesta correcta, sustentada en las fuentes. Se revisa que las opciones incorrectas sean plausibles y que la explicación cite el documento. Si una pregunta se puede responder con dos opciones, se reescribe o se elimina.</p>
+    <p>No es lo mismo una infografía para imprimir que para redes. La impresa admite más texto y detalle; la digital exige jerarquía, contrastes fuertes y pocos elementos por bloque. Antes de publicar revisa tamaño, legibilidad en teléfono y ortografía. Errores comunes: cifras sin unidad, siglas sin explicar y textos que no caben en el espacio.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">3.3.7 – 3.3.8</span>
+    <h4>Evaluar al equipo con cuestionarios; cuestionarios de diagnóstico</h4>
+    <p>Un cuestionario generado desde el cuaderno permite comprobar si el equipo leyó el material correcto. Se aplica después de una capacitación y se revisa con las explicaciones citadas. Los resultados se usan para <strong>reforzar temas, no para sancionar</strong>. Si varias personas fallan la misma pregunta, el problema suele estar en el material o en la explicación.</p>
+    <p>Antes de capacitar, un <strong>cuestionario breve de diagnóstico</strong> permite saber qué sabe el equipo. Se aplica sin calificación y se usa para ajustar el material. Las preguntas falladas por la mayoría indican un tema que necesita explicación; el diagnóstico orienta la sesión siguiente.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">🧑‍🏫</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>Inducción de personal nuevo</h4>
+    <p>Una empresa de logística genera <strong>15 tarjetas</strong> con los procedimientos de seguridad, un <strong>cuestionario de diez preguntas</strong> y una <strong>infografía</strong> con las cinco reglas críticas. El personal nuevo estudia con las tarjetas, contesta el cuestionario y recibe la infografía impresa en su área de trabajo.</p>
+    <span class="aprende">💡 Qué enseña: tarjetas y cuestionarios enseñan y evalúan; las infografías comunican, pero exigen revisión de texto; las tablas sirven para decidir si los criterios son comparables. En infografías, pide menos texto y más jerarquía: si hay que leer párrafos, no es una infografía, es un documento.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>La infografía que decía $1,250</h4>
+  <p><b>Situación:</b> una infografía mostraba «$1,250» donde la fuente decía «$12,500». El diseño ya estaba listo para imprimir 200 copias.</p>
+  <p><b>Cómo se resuelve:</b> antes de imprimir, se revisa cada texto y cada cifra contra el documento original; se detecta la diferencia, se corrige el dato y se vuelve a revisar la versión final.</p>
+  <div class="res">Resultado: revisar costó diez minutos; no revisar habría costado la reimpresión y la pérdida de credibilidad. El texto es breve y un error salta a la vista.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 3.4 ===================== -->
+<section id="tema4" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 3.4</span>
+      <h2>Videos explicativos y escenas con herramientas externas: <span class="grad-text">el formato que más impacta</span></h2>
+      <p>El video es el formato que más consume recursos y el que más impacto tiene cuando está bien hecho. El cuaderno puede generar videos explicativos y videos breves o verticales a partir de las fuentes. Para escenas de mayor calidad se puede recurrir a herramientas externas de generación de imagen y video, que requieren cuentas y créditos propios.</p>
+    </div>
+
+    <div class="split wide-left">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">🎬</div>
+          <h3 class="h">Elige el formato de video</h3>
+        </div>
+        <p class="muted" style="font-size:13px">Cada formato tiene su duración, su público y su nivel de esfuerzo. Toca uno para ver cómo usarlo:</p>
+        <div class="tabs" role="tablist" aria-label="Formatos de video">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-group="video" data-target="#vid-exp">🎞️ Explicativo</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-group="video" data-target="#vid-breve">📱 Breve / vertical</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-group="video" data-target="#vid-escena">✨ Escena generada</button>
+        </div>
+
+        <div class="tab-panel active video-panel" id="vid-exp" data-group="video" role="tabpanel">
+          <div class="badge-line">
+            <span class="badge-soft">⏱ 3 a 8 minutos</span>
+            <span class="badge-soft pink">Capacitación y procesos</span>
+          </div>
+          <p>Desarrolla un tema con narración y apoyos visuales. Es útil para capacitación, inducción y comunicación de procesos. Un video de tres minutos con una idea clara funciona mejor que uno de diez sin estructura.</p>
+          <ul class="small-list" style="padding-left:20px">
+            <li><strong>Define</strong> duración, público y mensaje antes de generar.</li>
+            <li><strong>Estructura:</strong> una sección cada dos minutos.</li>
+            <li><strong>Prompt de ejemplo:</strong> «Escribe un guion de 3 minutos para explicar el proceso de devoluciones al equipo de mostrador, con un ejemplo y un cierre.»</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel video-panel" id="vid-breve" data-group="video" role="tabpanel">
+          <div class="badge-line">
+            <span class="badge-soft">⏱ 30 a 60 segundos</span>
+            <span class="badge-soft pink">Redes y mensajes internos</span>
+          </div>
+          <p>Se centra en una sola idea y un llamado a la acción. La generación puede tardar varios minutos y consumir bastante límite de uso: planea con tiempo.</p>
+          <ul class="small-list" style="padding-left:20px">
+            <li><strong>Ritmo:</strong> una idea por cada diez segundos.</li>
+            <li><strong>Inducción:</strong> usa cápsulas de tres minutos con una acción al terminar y una persona de contacto.</li>
+            <li><strong>Prompt de ejemplo:</strong> «Escribe un guion de 45 segundos con una sola idea y un llamado a la acción para el personal de almacén.»</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel video-panel" id="vid-escena" data-group="video" role="tabpanel">
+          <div class="badge-line">
+            <span class="badge-soft">⏱ Según el guion</span>
+            <span class="badge-soft pink">Herramientas externas</span>
+          </div>
+          <p>Herramientas como <strong>OpenArt</strong> y modelos como <strong>Kling 4.0</strong> permiten generar escenas de video a partir de una descripción. Requieren cuenta, créditos y criterios de uso responsable.</p>
+          <ul class="small-list" style="padding-left:20px">
+            <li><strong>El guion se escribe primero en el cuaderno</strong>, con base en las fuentes: la escena ilustra contenido verificado, no una idea improvisada.</li>
+            <li><strong>No generes</strong> imágenes de personas reales sin consentimiento ni contenido que induzca a error.</li>
+            <li><strong>Transparencia:</strong> cuando compartas la escena, indica que es una recreación o visualización.</li>
+            <li><strong>Prompt de ejemplo:</strong> «Escena ilustrativa de un técnico revisando un tablero en un taller luminoso, sin texto ni logotipos.»</li>
+          </ul>
+        </div>
+
+        <div class="kbd-tip">💡 Sin guion, el video queda bonito pero no comunica. Escribe primero el guion en una nota del cuaderno y ensaya la duración leyéndolo en voz alta.</div>
+      </div>
+
+      <div class="img-slot media-14 reveal" data-d="1">
+        <img src="../img/video_unidad3.png" alt="Mesa de producción de video: guion en el cuaderno, escena explicativa, teléfono vertical y claqueta" onload="this.closest('.img-slot').classList.add('has-img')" onerror="this.remove()">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de producción de video con una pantalla, un teléfono vertical y un guion">
+            <defs>
+              <linearGradient id="v3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+              <linearGradient id="v3grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#v3bg)"/>
+            <circle cx="580" cy="46" r="120" fill="#ffffff" opacity=".10"/>
+            <circle cx="40" cy="380" r="130" fill="#ffffff" opacity=".08"/>
+            <circle cx="606" cy="360" r="64" fill="#ffffff" opacity=".12"/>
+            <!-- Pantalla principal -->
+            <rect x="44" y="54" width="320" height="266" rx="20" fill="#ffffff" opacity=".96"/>
+            <rect x="56" y="66" width="296" height="156" rx="13" fill="url(#v3grad)"/>
+            <circle cx="204" cy="144" r="30" fill="#ffffff" opacity=".95"/><path d="M195 130l24 14l-24 14z" fill="#d05a7e"/>
+            <circle cx="80" cy="90" r="5" fill="#ffffff" opacity=".7"/><circle cx="96" cy="90" r="5" fill="#ffffff" opacity=".45"/>
+            <rect x="56" y="236" width="140" height="10" rx="5" fill="#3d5a96" opacity=".75"/>
+            <rect x="56" y="256" width="248" height="7" rx="3.5" fill="#3d5a96" opacity=".38"/>
+            <rect x="56" y="270" width="190" height="7" rx="3.5" fill="#3d5a96" opacity=".28"/>
+            <rect x="56" y="292" width="296" height="6" rx="3" fill="#e9eef7"/><rect x="56" y="292" width="184" height="6" rx="3" fill="url(#v3grad)"/>
+            <!-- Teléfono vertical -->
+            <rect x="396" y="58" width="112" height="276" rx="26" fill="#1e2a3d"/>
+            <rect x="405" y="68" width="94" height="256" rx="19" fill="#ffffff"/>
+            <rect x="434" y="74" width="36" height="7" rx="3.5" fill="#1e2a3d" opacity=".25"/>
+            <rect x="413" y="94" width="78" height="136" rx="11" fill="url(#v3grad)"/>
+            <circle cx="452" cy="162" r="15" fill="#ffffff" opacity=".95"/><path d="M447 154l11 8l-11 8z" fill="#d05a7e"/>
+            <rect x="413" y="244" width="54" height="6" rx="3" fill="#3d5a96" opacity=".5"/>
+            <rect x="413" y="256" width="38" height="5" rx="2.5" fill="#3d5a96" opacity=".3"/>
+            <rect x="413" y="292" width="5" height="10" rx="2.5" fill="#3d5a96"/><rect x="422" y="286" width="5" height="16" rx="2.5" fill="#d05a7e"/><rect x="431" y="282" width="5" height="20" rx="2.5" fill="#e8755c"/><rect x="440" y="286" width="5" height="16" rx="2.5" fill="#d05a7e"/><rect x="449" y="292" width="5" height="10" rx="2.5" fill="#3d5a96"/>
+            <circle cx="478" cy="296" r="10" fill="url(#v3grad)"/><path d="M474 298l4 4l6-8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Guion flotante -->
+            <rect x="382" y="346" width="214" height="42" rx="13" fill="#ffffff" opacity=".96"/>
+            <circle cx="404" cy="367" r="11" fill="#2e9e6b"/><path d="M398 367l4 4l8-8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="424" y="358" width="112" height="7" rx="3.5" fill="#3d5a96" opacity=".55"/>
+            <rect x="424" y="371" width="74" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <g fill="#ffffff" opacity=".92">
+              <path d="M604 138l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/>
+              <path d="M32 104l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+        <span class="cap sin-img">Guion, formato y transparencia: el video empieza en el cuaderno</span>
+        <span class="cap con-img">Primero el guion, después la escena</span>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">📝</div>
+          <h3 class="h">Guion, duración y ritmo</h3>
+        </div>
+        <ol class="small-list" style="padding-left:20px">
+          <li><strong>Escribe el guion primero,</strong> en una nota del cuaderno y con base en las fuentes: es la instrucción principal si el video se genera o la base si se graba con personas.</li>
+          <li><strong>Calcula el ritmo:</strong> para un video breve, una idea por cada diez segundos; para uno explicativo, una sección cada dos minutos.</li>
+          <li><strong>Para inducción:</strong> arma cápsulas de tres minutos que presenten la empresa, el puesto y las reglas básicas; cada cápsula indica qué hacer al terminar y una persona de contacto.</li>
+          <li><strong>Ensaya la duración:</strong> lee el guion en voz alta. Si se hace largo, elimina contexto y conserva la idea central con su ejemplo.</li>
+        </ol>
+        <div class="kbd-tip">💡 Un video de tres minutos con una idea clara funciona mejor que uno de diez sin estructura. La claridad pesa más que la cantidad de información.</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">⚖️</div>
+          <h3 class="h">Uso responsable, derechos y transparencia</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Personas reales:</strong> no generes imágenes de personas reales sin consentimiento ni contenido que induzca a error.</li>
+          <li><strong>Material protegido:</strong> no uses obras, música o videos con derechos sin permiso.</li>
+          <li><strong>Escenas generadas:</strong> indica que son una recreación o una visualización; no las presentes como registro de un hecho real.</li>
+          <li><strong>Herramientas externas:</strong> requieren cuenta y créditos propios. El guion se escribe primero en el cuaderno.</li>
+          <li><strong>Transparencia:</strong> un video etiquetado como ilustración evita que se confunda con un registro de hechos y protege la reputación de la organización.</li>
+        </ul>
+        <div class="alert" style="margin-top:16px">
+          <div><strong>Recuerda:</strong> si el video se graba con personas, el cuaderno sirve para preparar el guion y las preguntas. Si se genera, el guion se convierte en la instrucción principal. En ambos casos, revisa el resultado antes de compartirlo.</div>
+        </div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 3.4</span>
+  <h3>Video y escenas: impacto, guion y transparencia</h3>
+</div>
+<p class="sublead reveal">El video es el formato que más consume recursos y el que más impacto tiene cuando está bien hecho. El cuaderno puede generar videos explicativos y videos breves o verticales a partir de las fuentes. Para escenas de mayor calidad se puede recurrir a herramientas externas de generación de imagen y video, que requieren cuentas y créditos propios.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">3.4.1 – 3.4.2</span>
+    <h4>Videos explicativos; videos breves o verticales</h4>
+    <p>El <strong>video explicativo</strong> desarrolla un tema con narración y apoyos visuales. Es útil para capacitación, inducción y comunicación de procesos. Conviene definir duración, público y mensaje: un video de tres minutos con una idea clara funciona mejor que uno de diez sin estructura.</p>
+    <p>Los <strong>formatos breves y verticales</strong> sirven para redes sociales y mensajes internos. Se centran en una sola idea y un llamado a la acción. La generación puede tardar varios minutos y consumir bastante límite de uso: se planea con tiempo.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">3.4.3 – 3.4.4</span>
+    <h4>Escenas con herramientas externas; uso responsable</h4>
+    <p>Herramientas como <strong>OpenArt</strong> y modelos como <strong>Kling 4.0</strong> permiten generar escenas a partir de una descripción. Requieren cuenta, créditos y criterios de uso responsable. El guion se escribe primero en el cuaderno, con base en las fuentes: así la escena ilustra un contenido verificado y no una idea improvisada.</p>
+    <p>No se deben generar imágenes de personas reales sin consentimiento ni contenido que induzca a error. Tampoco conviene presentar una escena generada como registro de un hecho real. Cuando el video se comparte, indica que es una recreación o una visualización.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">3.4.5 – 3.4.6</span>
+    <h4>Guion, duración y ritmo; derechos y transparencia</h4>
+    <p>El guion define qué se dice, en qué orden y en cuánto tiempo. Para un video breve se calcula <strong>una idea por cada diez segundos</strong>; para uno explicativo, <strong>una sección cada dos minutos</strong>. El ritmo se revisa al final: si el video se hace largo, elimina contexto y conserva la idea central con su ejemplo. La claridad pesa más que la cantidad de información.</p>
+    <p>No se usan imágenes de personas reales sin consentimiento ni material protegido sin permiso. Cuando una escena es generada, se indica que es una recreación o visualización. La transparencia protege la reputación de la organización: un video etiquetado como ilustración evita que se confunda con un registro de hechos.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">3.4.7 – 3.4.8</span>
+    <h4>Del guion a la grabación; videos para inducción</h4>
+    <p>Si el video se graba con personas, el cuaderno sirve para preparar el guion y las preguntas. Si se genera, el guion se convierte en la instrucción principal. En ambos casos conviene ensayar la duración: leer el guion en voz alta permite ajustar antes de generar o grabar.</p>
+    <p>Un <strong>video de inducción</strong> presenta la empresa, el puesto y las reglas básicas. Funciona mejor en cápsulas de tres minutos que en una sola pieza de veinte. Cada cápsula debe indicar qué hacer al terminar; la inducción se completa con una actividad y una persona de contacto.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">🎬</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>Cápsula de seguridad</h4>
+    <p>Una constructora necesita comunicar cinco reglas de seguridad. Escribe el guion en el cuaderno a partir del manual interno y genera un video breve de 45 segundos. Para la portada del video usa una escena generada en una herramienta externa y la identifica como ilustración.</p>
+    <span class="aprende">💡 Qué enseña: el guion se escribe antes de generar el video; sin guion, el resultado es bonito pero no comunica. Las escenas externas se identifican como ilustración y el guion sale de las fuentes, no de la improvisación.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>La escena que parecía un hecho real</h4>
+  <p><b>Situación:</b> se genera una escena de un técnico reparando un equipo para ilustrar un procedimiento de capacitación. Al compartir el video, alguien podría pensar que es una grabación real del taller.</p>
+  <p><b>Cómo se resuelve:</b> se agrega una indicación clara de que la escena es una recreación o visualización y se revisa que no incluya personas reales sin consentimiento ni marcas protegidas.</p>
+  <div class="res">Resultado: el video ilustra el procedimiento con contenido verificado y sin riesgo de confundir una recreación con un registro de hechos.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 3.5 ===================== -->
+<section id="tema5">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 3.5</span>
+      <h2>Revisión, edición y exportación: <span class="grad-text">un entregable no está terminado hasta que se revisa</span></h2>
+      <p>Cada formato tiene su revisión: diapositivas que no desborden, informes con citas, infografías sin errores de texto, tablas con totales correctos. La revisión es lo que separa el material profesional del experimental.</p>
+    </div>
+
+    <div class="split">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">✅</div>
+          <h3 class="h">Checklist: revisa antes de descargar</h3>
+        </div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" data-rev><span>Revisé <strong>cifras y totales</strong> contra la fuente original.</span></label>
+          <label class="check-item"><input type="checkbox" data-rev><span>Revisé <strong>ortografía, unidades y nombres propios</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-rev><span>Confirmé que las <strong>citas están completas</strong> y abren bien.</span></label>
+          <label class="check-item"><input type="checkbox" data-rev><span>Verifiqué que <strong>ninguna diapositiva desborde</strong> la pantalla.</span></label>
+          <label class="check-item"><input type="checkbox" data-rev><span>Revisé la <strong>infografía texto por texto</strong>.</span></label>
+          <label class="check-item"><input type="checkbox" data-rev><span>Abrí el <strong>archivo exportado</strong>, no solo la vista previa.</span></label>
+          <label class="check-item"><input type="checkbox" data-rev><span>Comprobé que no haya <strong>datos personales ni información interna</strong> antes de compartir.</span></label>
+        </div>
+        <div class="progress-mini"><i id="revBar"></i></div>
+        <div class="msg-mini" id="revMsg" role="status" aria-live="polite">0 de 7 puntos revisados.</div>
+        <div class="alert blue" style="margin-top:16px">
+          <div><strong>Revisa la versión descargada, no solo la vista previa.</strong> Los formatos cambian al exportar. En presentaciones, confirma que ninguna diapositiva se salga; en infografías, revisa cada texto; en tablas, que los totales coincidan con el documento original.</div>
+        </div>
+      </div>
+
+      <div class="stack reveal" data-d="1">
+        <div class="card">
+          <div class="h-row">
+            <div class="icon-badge">✏️</div>
+            <h3 class="h">Ajustar y regenerar</h3>
+          </div>
+          <ul class="small-list" style="padding-left:20px">
+            <li><strong>Instrucciones específicas:</strong> «reduce el texto de la diapositiva 3», «agrega una conclusión con la cifra de ahorro». Cambia una cosa a la vez y compara.</li>
+            <li><strong>No regeneres todo a la vez:</strong> pierdes lo que ya funcionaba y obtienes versiones distintas sin control.</li>
+            <li><strong>Si un artefacto sale incompleto,</strong> regenera con una instrucción más específica o divide la tarea en dos.</li>
+            <li><strong>Si la respuesta no está en las fuentes,</strong> no la uses: corrige el material o vuelve a las fuentes.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="h-row">
+            <div class="icon-badge">📤</div>
+            <h3 class="h">Exportar según el formato</h3>
+          </div>
+          <div class="export-list">
+            <div class="export-row"><b>📊 Presentación</b><span class="fmt">PDF o PPTX</span><em>Reunión o edición posterior</em></div>
+            <div class="export-row"><b>📄 Informe</b><span class="fmt">PDF o DOCX</span><em>Entrega formal o revisión</em></div>
+            <div class="export-row"><b>🧮 Tabla</b><span class="fmt">Google Sheets o CSV</span><em>Análisis y seguimiento</em></div>
+            <div class="export-row"><b>🖼️ Infografía</b><span class="fmt">PNG o PDF</span><em>Difusión impresa o digital</em></div>
+          </div>
+          <p class="flow-note">El PDF garantiza que el diseño no cambie al enviarlo; PPTX permite editar en PowerPoint; exportar la tabla a Google Sheets permite seguir trabajando con fórmulas, filtros y gráficos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">📁</div>
+          <h3 class="h">Versiones, entrega y archivo</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Nombre y fecha:</strong> cada entrega lleva un nombre claro, por ejemplo «informe-temporada-2026-03». Conserva una versión PDF como evidencia y el archivo editable para cambios posteriores.</li>
+          <li><strong>Índice de la entrega:</strong> una entrega ordenada incluye índice, archivos con nombre y una nota de cierre con las fuentes usadas, para que otra persona la revise sin preguntar.</li>
+          <li><strong>Carpeta compartida:</strong> guarda los entregables en una carpeta de Drive y conserva una copia local en PDF; la carpeta es la fuente de verdad para el equipo.</li>
+          <li><strong>Cierre del proyecto:</strong> archiva el cuaderno completo con sus fuentes y una nota de cierre. Así puedes retomar el trabajo meses después sin reconstruir el contexto.</li>
+          <li><strong>Entrega a clientes externos:</strong> revisa dos veces contenido y presentación; envía PDF con portada, índice y página de contacto. Los editables se comparten solo si el cliente los necesita.</li>
+        </ul>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">🔒</div>
+          <h3 class="h">Publicar con criterio</h3>
+        </div>
+        <div class="alert" style="margin-top:0">
+          <div><strong>Antes de compartir:</strong> verifica que no haya datos personales, información interna ni cifras que no deban salir del área. Define quién revisa y quién autoriza. Un entregable con el logo de la empresa representa a la empresa.</div>
+        </div>
+        <ul class="small-list" style="padding-left:20px;margin-top:14px">
+          <li><strong>Revisión por formato:</strong> diapositivas que no desborden, informes con citas, infografías sin errores de texto, tablas con totales correctos.</li>
+          <li><strong>Exporta y verifica:</strong> abre el archivo final; cómo se ve después de exportar es lo que recibirá tu público.</li>
+          <li><strong>Guarda una versión PDF</strong> de todo lo que se comparta.</li>
+          <li><strong>Un ejemplo real:</strong> una infografía mostraba «$1,250» donde la fuente decía «$12,500». La revisión contra el documento lo detectó antes de imprimir 200 copias; revisar costó diez minutos.</li>
+        </ul>
+        <div class="kbd-tip">💡 Generar es rápido; revisar es lo que hace profesional el resultado. La unidad enseña ambas mitades del oficio.</div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 3.5</span>
+  <h3>Revisar, editar, exportar y entregar con criterio</h3>
+</div>
+<p class="sublead reveal">Un entregable no está terminado cuando se genera, sino cuando se revisa. Cada formato tiene su revisión: diapositivas que no desborden, informes con citas, infografías sin errores de texto, tablas con totales correctos. La revisión es lo que separa el material profesional del experimental.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">3.5.1 – 3.5.2</span>
+    <h4>Ajustar y regenerar; revisar antes de descargar</h4>
+    <p>Las diapositivas y los documentos se pueden editar o regenerar con instrucciones específicas: «reduce el texto de la diapositiva 3», «agrega una conclusión con la cifra de ahorro». Regenerar sin instrucciones claras produce versiones distintas sin control. Conviene <strong>cambiar una cosa a la vez y comparar</strong>.</p>
+    <p>Antes de descargar, revisa el contenido contra las fuentes, la ortografía y la coherencia visual. En presentaciones, verifica que ninguna diapositiva se salga de la pantalla. En infografías, revisa cada texto. En tablas, comprueba que los totales coincidan con el documento original.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">3.5.3 – 3.5.4</span>
+    <h4>Descargar y exportar; publicar con criterio</h4>
+    <p>Los formatos habituales son <strong>PDF</strong> para compartir, <strong>PPTX</strong> para editar en PowerPoint, <strong>DOCX</strong> para documentos y <strong>CSV o Google Sheets</strong> para datos. Exportar una tabla a Google Sheets permite seguir trabajando con fórmulas y gráficos. El PDF garantiza que el diseño no cambie al enviarlo.</p>
+    <p>Antes de compartir, verifica que no haya datos personales, información interna ni cifras que no deban salir del área. Define quién revisa y quién autoriza. Un entregable con el logo de la empresa representa a la empresa.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">3.5.5 – 3.5.6</span>
+    <h4>Lista de verificación antes de descargar; versiones, entrega y archivo</h4>
+    <p>Antes de exportar revisa cifras contra la fuente, ortografía, unidades, nombres propios y coherencia entre secciones; en presentaciones, confirma que ninguna diapositiva desborde. Una <strong>lista breve de siete puntos</strong>, aplicada siempre, evita la mayoría de los errores que llegan al cliente o a la dirección.</p>
+    <p>Cada entrega lleva nombre y fecha: «informe-temporada-2026-03». Conserva una versión PDF como evidencia y el archivo editable para cambios posteriores. Al cerrar el proyecto, archiva el cuaderno completo con sus fuentes y una nota de cierre: eso permite retomar el trabajo meses después sin reconstruir el contexto.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">3.5.7 – 3.5.8</span>
+    <h4>Cómo presentar la entrega; entrega a clientes externos</h4>
+    <p>Una entrega ordenada incluye <strong>índice</strong>, los archivos con nombre y una <strong>nota de cierre</strong> con las fuentes usadas. Eso permite que otra persona la revise sin preguntar. Guarda los entregables en una carpeta compartida y conserva una copia local en PDF: la carpeta es la fuente de verdad para el equipo.</p>
+    <p>Cuando la entrega sale de la organización, se revisa dos veces: contenido y presentación; el cliente juzga ambas. Se envía en <strong>PDF</strong>, con portada, índice y una página de contacto. Los archivos editables se comparten solo si el cliente los necesita.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">📤</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>La revisión de la versión descargada</h4>
+    <p>Un equipo revisa la vista previa de su presentación y de su tabla comparativa: todo se ve bien. Sin embargo, al abrir el PDF y el archivo de Google Sheets exportados descubren que una diapositiva se desborda y que una columna de la tabla quedó cortada.</p>
+    <p>Corrigen la diapositiva con una instrucción específica («reduce el texto de la diapositiva 3»), vuelven a exportar y revisan de nuevo el archivo descargado antes de compartirlo.</p>
+    <span class="aprende">💡 Qué enseña: revisa siempre la versión descargada, no solo la vista previa; los formatos cambian al exportar. Cada salida tiene un formato y un uso: PDF o DOCX para informes, PDF o PPTX para presentaciones, Google Sheets o CSV para datos, PNG o PDF para infografías.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>La entrega a un cliente externo</h4>
+  <p><b>Situación:</b> un despacho debe entregar un informe y una presentación a un cliente externo. Los archivos internos incluyen comentarios, costos y datos de otros clientes.</p>
+  <p><b>Cómo se resuelve:</b> se revisa dos veces el contenido y la presentación; se eliminan datos internos y comentarios; se envía un PDF con portada, índice y página de contacto. Los archivos editables solo se comparten si el cliente los necesita.</p>
+  <div class="res">Resultado: el cliente recibe una entrega clara y profesional; la información interna y los datos de terceros quedan protegidos.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== PRÁCTICA 3 ===================== -->
+<!-- ===================== CASOS PRÁCTICOS ===================== -->
+<section id="casos" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Casos prácticos</span>
+      <h2>La teoría en acción: <span class="grad-text">casos reales de la Unidad 3</span></h2>
+      <p>Los casos muestran cómo se aplica el contenido en giros distintos. El patrón se repite: identificar la necesidad, reunir las fuentes, hacer la pregunta correcta y verificar el resultado. Cada caso puede adaptarse al negocio o al área de trabajo del participante.</p>
+    </div>
+
+    <div class="caso-hero reveal">
+      <div>
+        <span class="kicker">Caso práctico completo</span>
+        <h3>La escuela de natación Aqua</h3>
+        <p>Aqua es una escuela de natación con 180 alumnos y seis instructores. Cada temporada debe capacitar al personal nuevo, informar a las familias y presentar resultados a la dirección.</p>
+        <p>La coordinadora reúne el reglamento interno, el manual técnico de enseñanza, las encuestas de satisfacción y el registro de asistencia. Con ese material construye todos los entregables de la temporada.</p>
+        <div class="meta-caso">
+          <span>🏊 180 alumnos</span>
+          <span>🧑‍🏫 6 instructores</span>
+          <span>🎬 6 entregables coherentes</span>
+          <span>⏱ Una semana</span>
+        </div>
+        <div class="caso-resultado">
+          <b>Resultado y entregable</b>
+          La escuela entrega seis materiales coherentes en una semana, todos basados en el mismo cuaderno. La dirección puede rastrear cualquier cifra hasta su fuente.
+        </div>
+        <div class="caso-resultado">
+          <b>Lo que deja este caso</b>
+          Un cuaderno bien armado abastece todos los formatos. La revisión por formato evita errores distintos. Exportar a PDF y Google Sheets facilita compartir y seguir trabajando.
+        </div>
+      </div>
+      <ol class="pasos">
+        <li>Carga el reglamento, el manual técnico, las encuestas y el registro de asistencia.</li>
+        <li>Genera un audio breve con las cinco reglas de seguridad para el equipo.</li>
+        <li>Crea una presentación de ocho diapositivas para la junta de padres.</li>
+        <li>Elabora un informe de resultados de la temporada con citas a las encuestas.</li>
+        <li>Produce 12 tarjetas y un cuestionario de diez preguntas para instructores nuevos.</li>
+        <li>Diseña una infografía con el proceso de inscripción y revisa cada texto.</li>
+        <li>Genera un video breve de 40 segundos para redes sociales.</li>
+        <li>Exporta todo a PDF y la tabla de resultados a Google Sheets.</li>
+      </ol>
+    </div>
+
+    <div class="caso-sec reveal">
+      <div>
+        <span class="kicker">Segundo caso práctico</span>
+        <h3>El despacho contable</h3>
+        <p>Un despacho prepara cada mes el paquete fiscal de 25 clientes. La información llega por correo, en carpetas y en mensajes, y el equipo pierde tiempo buscando la versión correcta.</p>
+        <p>La responsable crea un cuaderno por tipo de obligación y carga la normativa, las listas de vencimientos y los formatos internos.</p>
+        <div class="alert blue" style="margin-top:14px">
+          <div><strong>Resultado y entregable.</strong> Menos retrabajo y un paquete mensual consistente para todos los clientes. La tabla de control relaciona cada obligación (declaración mensual, pago provisional, informe de nómina) con su fecha límite y responsable.</div>
+        </div>
+      </div>
+      <ol>
+        <li>Carga la normativa y el calendario de obligaciones.</li>
+        <li>Genera un audio breve con las fechas del mes.</li>
+        <li>Produce una infografía con el proceso de entrega.</li>
+        <li>Crea un cuestionario de control para el equipo.</li>
+        <li>Exporta todo a PDF y comparte con lectura.</li>
+      </ol>
+    </div>
+
+    <h3 class="h mt22 reveal">Casos por giro: cómo lo resuelve un negocio real</h3>
+    <p class="sublead reveal">Cinco giros distintos convierten un mismo cuaderno en audios, tarjetas, cuestionarios, presentaciones, infografías, videos e informes.</p>
+    <div class="casos-grid">
+      <div class="caso-mini reveal">
+        <span class="tag">Educación · Escuela de idiomas</span>
+        <h4>La escuela de idiomas que capacita instructores</h4>
+        <p><b>Problema:</b> recibe instructores nuevos cada trimestre; el manual de métodos, el reglamento y las encuestas de satisfacción están dispersos.</p>
+        <p><b>Cómo lo resuelve:</b> la coordinadora los reúne en un cuaderno. Genera un audio con los cinco principios metodológicos, tarjetas con vocabulario técnico y un cuestionario de inducción. El personal nuevo estudia antes de su primera clase.</p>
+        <div class="res">Resultado: inducción de una semana reducida a tres días, con materiales citados.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="1">
+        <span class="tag">Arquitectura · Despacho</span>
+        <h4>El despacho de arquitectura que presenta a clientes</h4>
+        <p><b>Problema:</b> presenta propuestas a clientes que no leen informes técnicos.</p>
+        <p><b>Cómo lo resuelve:</b> carga normativa, memorias de cálculo y dos proyectos anteriores. Produce una presentación de diez diapositivas con la conclusión primero, una infografía del proceso y un informe de respaldo. Las cifras de costo se citan del presupuesto.</p>
+        <div class="res">Resultado: propuestas más claras y menos preguntas repetidas en la reunión.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="2">
+        <span class="tag">Salud · Clínica veterinaria</span>
+        <h4>La clínica veterinaria que comunica cuidados</h4>
+        <p><b>Problema:</b> entrega indicaciones a los dueños de mascotas y recibe llamadas porque no las recuerdan.</p>
+        <p><b>Cómo lo resuelve:</b> carga protocolos, preguntas frecuentes y notas de casos. Genera un video breve con los cuidados posteriores, una infografía para el mostrador y un cuestionario para el personal. Todo con las mismas fuentes.</p>
+        <div class="res">Resultado: menos llamadas de seguimiento y mensajes consistentes en todo el equipo.</div>
+      </div>
+      <div class="caso-mini reveal">
+        <span class="tag">Educación · Guardería</span>
+        <h4>La guardería y su manual para familias</h4>
+        <p><b>Problema:</b> entrega un manual extenso que las familias no leen.</p>
+        <p><b>Cómo lo resuelve:</b> genera un audio breve, una infografía con las reglas clave y un video de tres minutos. El manual completo queda como respaldo; las familias reciben formatos más claros y el personal responde con las mismas fuentes.</p>
+        <div class="res">Resultado: familias mejor informadas y menos llamadas por dudas básicas.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="1">
+        <span class="tag">Social · Asociación civil</span>
+        <h4>La asociación civil y su informe anual</h4>
+        <p><b>Problema:</b> debe presentar resultados a donantes y autoridades, con información dispersa en actas e informes.</p>
+        <p><b>Cómo lo resuelve:</b> reúne actas, informes financieros y testimonios. Genera un informe ejecutivo de cinco páginas, una presentación y una infografía de impacto. Cada cifra cita el documento fuente.</p>
+        <div class="res">Resultado: informe creíble y reutilizable para convocatorias y donantes.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="2">
+        <span class="tag">Método · Tu propio caso</span>
+        <h4>Una entrega completa en 5 pasos</h4>
+        <p><b>1.</b> Define público, objetivo y mensaje central. <b>2.</b> Genera audio, presentación e informe desde el mismo cuaderno. <b>3.</b> Crea tarjetas, cuestionario e infografía.</p>
+        <p><b>4.</b> Revisa textos, cifras y formato de cada pieza. <b>5.</b> Exporta todo y organiza la carpeta de entrega con un índice.</p>
+        <div class="res">Resultado: una batería de entregables coherentes, revisados y listos para un público concreto.</div>
+      </div>
+    </div>
+
+    <h3 class="h mt22 reveal">Guía rápida: qué pedir y qué verificar</h3>
+    <p class="sublead reveal">Tabla de bolsillo para elegir el formato de Estudio y revisarlo antes de compartirlo.</p>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="tabla-guia">
+        <thead>
+          <tr><th>Situación</th><th>Qué pedir al cuaderno</th><th>Qué verificar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Necesito un resumen para el auto</td><td>«Genera un audio breve»</td><td>Cifras y nombres propios.</td></tr>
+          <tr><td>Voy a presentar a dirección</td><td>«Ocho diapositivas, conclusión primero»</td><td>Que no desborde texto.</td></tr>
+          <tr><td>Debo documentar el tema</td><td>«Informe de tres páginas con citas»</td><td>Citas por sección.</td></tr>
+          <tr><td>El equipo necesita repasar</td><td>«Diez tarjetas y un cuestionario»</td><td>Respuestas sustentadas.</td></tr>
+          <tr><td>Quiero comunicar en una imagen</td><td>«Infografía con estilo X»</td><td>Textos, cifras y unidades.</td></tr>
+          <tr><td>Necesito explicar un proceso</td><td>«Video breve de 45 segundos»</td><td>Guion y mensaje.</td></tr>
+          <tr><td>Voy a exportar</td><td>«Descarga en PDF y PPTX»</td><td>Abrir el archivo final.</td></tr>
+          <tr><td>Debo entregar varios archivos</td><td>«Índice de la entrega»</td><td>Nombres y fechas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h mt22 reveal">Plantillas para replicar el método</h3>
+    <p class="sublead reveal">Cópialas en una nota del cuaderno o en una hoja de cálculo: su función es que el método se repita igual cada vez.</p>
+    <div class="plantillas-grid">
+      <div class="plantilla reveal"><b>Guion de audio</b><span>Público, formato y duración.</span><em>Nota de Estudio</em></div>
+      <div class="plantilla reveal" data-d="1"><b>Estructura de informe</b><span>Resumen, hallazgos y recomendaciones.</span><em>Nota del proyecto</em></div>
+      <div class="plantilla reveal" data-d="2"><b>Guion de video</b><span>Idea central y llamado a la acción.</span><em>Nota de producción</em></div>
+      <div class="plantilla reveal"><b>Lista de revisión</b><span>Cifras, textos y formato.</span><em>Nota de control</em></div>
+      <div class="plantilla reveal" data-d="1"><b>Índice de entrega</b><span>Archivos, formatos y fechas.</span><em>Carpeta compartida</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Autoevaluación</span>
+      <h2>Pon a prueba lo aprendido</h2>
+      <p>Diez preguntas sobre la Unidad 3. Elige una opción en cada una y descubre de inmediato la retroalimentación. Al final obtendrás tu resultado.</p>
+    </div>
+
+    <div class="quiz-card reveal">
+      <div class="quiz-top">
+        <span class="quiz-count" id="quizCount" role="status" aria-live="polite">Respondidas 0 de 10</span>
+        <button class="btn btn-ghost btn-sm" id="quizReset" type="button">↺ Reiniciar quiz</button>
+      </div>
+      <div id="quizContainer"></div>
+      <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="alert blue reveal">
+      <div><strong>¿Te quedó alguna duda?</strong> Vuelve al tema correspondiente, prueba de nuevo el selector de audio o el de formatos de video y repite el quiz. También puedes plantear tus preguntas o comentarios en el <strong>Foro de la Unidad 3</strong>: cada unidad tiene su propio foro. En Moodle encontrarás además el cuestionario oficial de la Unidad 3 con 21 preguntas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RECURSOS Y GLOSARIO ===================== -->
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff">
+          <span class="logo-mark">IA</span>
+          <span class="brand-text">Asistente de documentos con IA<small style="color:#ffd9cf">ICATHI 4.0 · Campus Virtual</small></span>
+        </div>
+        <p style="margin-top:12px">Blog de la Unidad 3: Creación de contenidos en Estudio, revisión y exportación. Curso «Asistente de documentos con IA» · 40 horas · 4 unidades · 10 horas en esta unidad.</p>
+      </div>
+      <div class="foot-col">
+        <b>Temas de la unidad</b>
+        <a href="#tema1">3.1 Resúmenes de audio y modo interactivo</a>
+        <a href="#tema2">3.2 Presentaciones, informes y mapas mentales</a>
+        <a href="#tema3">3.3 Tarjetas, cuestionarios, infografías y tablas</a>
+        <a href="#tema4">3.4 Videos y escenas con herramientas externas</a>
+        <a href="#tema5">3.5 Revisión, edición, descarga y exportación</a>
+        <a href="#casos">Casos prácticos</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ICATHI · Instituto de Capacitación para el Trabajo del Estado de Hidalgo</span>
+      <span>Material didáctico · Unidad 3 · Asistente de documentos con IA</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="Volver arriba">↑</button>
+
+<script>
+/* ===== Blog Unidad 3 · Creación de contenidos en Estudio, revisión y exportación ===== */
+(function () {
+  'use strict';
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------- Barra de progreso, topbar y botón subir ---------- */
+  var bar = $('#progress');
+  var topbar = $('#topbar');
+  var backTop = $('#backTop');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop || 0;
+    if (bar) { bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%'; }
+    if (topbar) { topbar.classList.toggle('scrolled', y > 8); }
+    if (backTop) { backTop.classList.toggle('show', y > 620); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Menú móvil ---------- */
+  var menuBtn = $('#menuBtn');
+  var menu = $('#menu');
+  function cerrarMenu() {
+    if (!menu || !menuBtn) { return; }
+    menu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  }
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    $$('a', menu).forEach(function (a) {
+      a.addEventListener('click', function () { cerrarMenu(); });
+    });
+  }
+
+  /* ---------- Enlace activo según la sección visible ---------- */
+  var secciones = $$('main section[id]');
+  var enlaces = $$('.menu a');
+  if ('IntersectionObserver' in window && secciones.length) {
+    var ioNav = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('id');
+          enlaces.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    secciones.forEach(function (s) { ioNav.observe(s); });
+  }
+
+  /* ---------- Animación de aparición al hacer scroll ---------- */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var ioReveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('show');
+          ioReveal.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { ioReveal.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('show'); });
+  }
+
+  /* ---------- Contadores animados ---------- */
+  function animarContador(el) {
+    var fin = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var dur = 900;
+    var t0 = null;
+    function paso(t) {
+      if (!t0) { t0 = t; }
+      var p = Math.min((t - t0) / dur, 1);
+      var val = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+      el.textContent = String(val);
+      if (p < 1) { requestAnimationFrame(paso); }
+    }
+    requestAnimationFrame(paso);
+  }
+  var stats = $('.stats');
+  if (stats && 'IntersectionObserver' in window) {
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          $$('[data-count]', stats).forEach(animarContador);
+          ioStats.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    ioStats.observe(stats);
+  } else if (stats) {
+    $$('[data-count]', stats).forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
+  }
+
+  /* ---------- Pestañas genéricas ---------- */
+  $$('.tabs').forEach(function (grupo) {
+    var botones = $$('.tab', grupo);
+    botones.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-target');
+        var name = btn.getAttribute('data-group');
+        botones.forEach(function (b) {
+          var activo = b === btn;
+          b.classList.toggle('active', activo);
+          b.setAttribute('aria-selected', activo ? 'true' : 'false');
+        });
+        $$('.tab-panel[data-group="' + name + '"]').forEach(function (panel) {
+          panel.classList.toggle('active', '#' + panel.id === target);
+        });
+      });
+    });
+  });
+
+  /* ---------- Tarjetas que giran (repaso 3.3) ---------- */
+  $$('button.flip').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var girada = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', girada ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- Tema 3.1 · Selector de formato de audio y reproductor ---------- */
+  var audioDemo = $('#audioDemo');
+  var AUDIOS = {
+    detallado: {
+      title: 'Resumen detallado',
+      tone: 'Explicativo y completo',
+      note: 'Para estudiar un tema a fondo, con profundidad y ejemplos.',
+      desc: 'Explica con profundidad y desarrolla el tema completo. Úsalo para estudiar un tema complejo o preparar una capacitación.',
+      prompt: '«Genera un audio detallado sobre la normativa de etiquetado para el equipo de calidad, con ejemplos y citas.»'
+    },
+    breve: {
+      title: 'Resumen breve',
+      tone: 'Sintético y directo',
+      note: 'Ideal para preparar una junta: tres puntos y una recomendación.',
+      desc: 'Va a lo esencial: tres puntos y una recomendación. Úsalo para juntas, comités y consejos; envía el audio junto con el informe y una nota de tres líneas.',
+      prompt: '«Genera un audio breve con las cinco reglas de seguridad y una recomendación para el comité.»'
+    },
+    critico: {
+      title: 'Resumen crítico',
+      tone: 'Analítico y cuestionador',
+      note: 'Para evaluar riesgos y hacer visibles las contradicciones entre fuentes.',
+      desc: 'Cuestiona las fuentes y compara lo que dicen. Es útil para detectar riesgos y contradicciones antes de aplicar un procedimiento.',
+      prompt: '«Genera un audio crítico que compare las dos pólizas y señale en qué se contradicen.»'
+    },
+    debate: {
+      title: 'Debate',
+      tone: 'Dos posturas',
+      note: 'Para comparar opciones y formar criterio antes de decidir.',
+      desc: 'Presenta dos posturas sobre el mismo tema. El audio no resuelve la contradicción: la hace visible; la decisión se documenta en una nota con la fuente elegida y el motivo.',
+      prompt: '«Genera un audio tipo debate: proveedor local frente a proveedor foráneo, con argumentos de las fuentes.»'
+    }
+  };
+  if (audioDemo) {
+    var audioBtns = $$('.audio-opt', audioDemo);
+    var audioPlayer = $('#audioPlayer', audioDemo);
+    var audioPlay = $('#audioPlay', audioDemo);
+    var audioTitle = $('#audioTitle', audioDemo);
+    var audioTone = $('#audioTone', audioDemo);
+    var audioNote = $('#audioNote', audioDemo);
+    var audioDesc = $('#audioDesc', audioDemo);
+    var audioPrompt = $('#audioPrompt', audioDemo);
+    var pararAudio = function () {
+      if (audioPlayer) { audioPlayer.classList.remove('playing'); }
+      if (audioPlay) { audioPlay.textContent = '▶ Reproducir'; audioPlay.setAttribute('aria-pressed', 'false'); }
+    };
+    audioBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var fmt = btn.getAttribute('data-formato');
+        var a = AUDIOS[fmt];
+        if (!a) { return; }
+        audioBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        if (audioTitle) { audioTitle.textContent = a.title; }
+        if (audioTone) { audioTone.textContent = a.tone; }
+        if (audioNote) { audioNote.textContent = a.note; }
+        if (audioDesc) { audioDesc.textContent = a.desc; }
+        if (audioPrompt) { audioPrompt.textContent = a.prompt; }
+        pararAudio();
+      });
+    });
+    if (audioPlay) {
+      audioPlay.addEventListener('click', function () {
+        if (!audioPlayer) { return; }
+        var sonando = audioPlayer.classList.toggle('playing');
+        audioPlay.textContent = sonando ? '⏸ Pausar' : '▶ Reproducir';
+        audioPlay.setAttribute('aria-pressed', sonando ? 'true' : 'false');
+      });
+    }
+  }
+
+  /* ---------- Tema 3.2 · Selector de audiencia ---------- */
+  var audienciaDemo = $('#audienciaDemo');
+  var AUDIENCIAS = {
+    direccion: {
+      head: '📊 Para dirección: conclusión primero',
+      items: [
+        'Informe ejecutivo de 3 a 5 páginas con resumen ejecutivo y citas.',
+        'Presentación de 8 diapositivas con la conclusión primero.',
+        'Audio breve con tres puntos y una recomendación para preparar la junta.'
+      ],
+      tip: 'Pide «conclusión primero» y citas por sección. El informe completo queda como respaldo documental.'
+    },
+    tecnico: {
+      head: '🛠️ Para el equipo técnico: documentar y comparar',
+      items: [
+        'Informe con introducción, desarrollo, conclusiones y citas a las fuentes.',
+        'Mapa mental con una idea central y ramas sustentadas en las fuentes.',
+        'Tabla comparativa con criterios homogéneos para decidir entre opciones.'
+      ],
+      tip: 'Usa la misma estructura en informes comparativos entre periodos y explica qué cambió, cuánto y por qué.'
+    },
+    presentador: {
+      head: '🎤 Para quien expone: claridad sin leer la pantalla',
+      items: [
+        'Diapositivas para presentador con notas y guion.',
+        'Mapa de ruta que ordena etapas y decisiones en el tiempo.',
+        'Resumen ejecutivo de una página como guía de cierre.'
+      ],
+      tip: 'Indica número de diapositivas, público y mensaje central. Sin esos datos, la presentación sale genérica.'
+    }
+  };
+  if (audienciaDemo) {
+    var audBtns = $$('.aud-btn', audienciaDemo);
+    var audOut = $('#audienciaOut', audienciaDemo);
+    var pintarAudiencia = function (clave) {
+      var a = AUDIENCIAS[clave];
+      if (!a || !audOut) { return; }
+      var html = '<div class="aud-head"><b>' + a.head + '</b></div><ul class="aud-list">';
+      a.items.forEach(function (it) { html += '<li>' + it + '</li>'; });
+      html += '</ul><div class="aud-tip">💡 ' + a.tip + '</div>';
+      audOut.innerHTML = html;
+    };
+    audBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        audBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        pintarAudiencia(btn.getAttribute('data-audiencia'));
+      });
+    });
+    pintarAudiencia('direccion');
+  }
+
+  /* ---------- Tema 3.5 · Checklist de revisión antes de descargar ---------- */
+  var revChecks = $$('[data-rev]');
+  var revBar = $('#revBar');
+  var revMsg = $('#revMsg');
+  if (revChecks.length) {
+    var pintaRev = function () {
+      var hechos = 0;
+      revChecks.forEach(function (c) {
+        var label = c.closest('.check-item');
+        if (label) { label.classList.toggle('done', c.checked); }
+        if (c.checked) { hechos++; }
+      });
+      var pct = revChecks.length ? (hechos / revChecks.length) * 100 : 0;
+      if (revBar) { revBar.style.width = pct + '%'; }
+      if (revMsg) {
+        if (hechos === revChecks.length) {
+          revMsg.textContent = '¡Listo! Tu entrega pasó la revisión de ' + revChecks.length + ' puntos. 🎉';
+          revMsg.classList.add('ok');
+        } else {
+          revMsg.textContent = hechos + ' de ' + revChecks.length + ' puntos revisados.';
+          revMsg.classList.remove('ok');
+        }
+      }
+    };
+    revChecks.forEach(function (c) { c.addEventListener('change', pintaRev); });
+    pintaRev();
+  }
+
+  /* ---------- Quiz de la Unidad 3 ---------- */
+  var QUIZ = [
+    { q: '¿En qué panel se generan los entregables del cuaderno?',
+      opts: ['Fuentes', 'Chat', 'Estudio', 'Configuración'],
+      ok: 2, why: 'El panel de Estudio es la sección donde se generan los entregables: audios, presentaciones, informes, mapas, tarjetas, cuestionarios, infografías, tablas y videos.' },
+    { q: '¿Qué formato de audio cuestiona las fuentes?',
+      opts: ['Breve', 'Detallado', 'Crítico', 'Debate'],
+      ok: 2, why: 'El audio crítico es analítico y cuestionador: sirve para evaluar riesgos y hacer visibles las contradicciones entre fuentes.' },
+    { q: '¿Qué conserva todo entregable generado en Estudio?',
+      opts: ['El nombre del proveedor', 'La trazabilidad hacia las fuentes', 'La contraseña de la cuenta', 'El historial de compras'],
+      ok: 1, why: 'Todos los entregables conservan la trazabilidad hacia las fuentes: si un dato aparece en una diapositiva, puede rastrearse hasta el documento original.' },
+    { q: 'Para dirección, ¿qué informe suele rendir más?',
+      opts: ['Uno de 20 páginas sin índice', 'Uno de 3 a 5 páginas con resumen ejecutivo', 'Una lista de enlaces', 'Un audio de una hora'],
+      ok: 1, why: 'Para dirección, un informe de tres a cinco páginas con resumen ejecutivo rinde más que veinte páginas sin jerarquía.' },
+    { q: '¿Para qué sirven las tarjetas didácticas?',
+      opts: ['Para editar el cuaderno', 'Para repasar con seguimiento de aciertos y errores', 'Para compartir permisos', 'Para cargar archivos'],
+      ok: 1, why: 'Las tarjetas presentan pregunta y respuesta; con seguimiento de aciertos y errores refuerzan las áreas débiles. Son ideales para inducción y para repasar antes de una evaluación.' },
+    { q: '¿Qué revisión exige una infografía antes de publicarse?',
+      opts: ['Solo el color', 'Textos, cifras y unidades', 'El nombre del autor únicamente', 'La fecha de creación'],
+      ok: 1, why: 'La infografía es el formato con más errores de texto: antes de publicarla revisa títulos, cifras, unidades y nombres propios.' },
+    { q: 'Exportar una tabla a Google Sheets permite…',
+      opts: ['Cambiar el idioma del cuaderno', 'Seguir trabajando con fórmulas, filtros y gráficos', 'Eliminar las fuentes', 'Generar audios'],
+      ok: 1, why: 'Al exportar la tabla a Google Sheets puedes seguir trabajando con fórmulas, filtros y gráficos.' },
+    { q: '¿Qué formato es editable en PowerPoint?',
+      opts: ['PDF', 'PNG', 'PPTX', 'CSV'],
+      ok: 2, why: 'PPTX es el formato de presentación editable; el PDF garantiza que el diseño no cambie al compartirlo.' },
+    { q: 'Antes de generar un video, ¿qué se escribe primero?',
+      opts: ['El guion', 'El título del cuaderno', 'La hoja de respuestas', 'El glosario'],
+      ok: 0, why: 'El guion se escribe primero en el cuaderno, con base en las fuentes. Así el video ilustra contenido verificado y no una idea improvisada.' },
+    { q: '¿Qué versión conviene revisar antes de entregar?',
+      opts: ['La vista previa', 'El archivo descargado', 'La pantalla de inicio', 'El historial del chat'],
+      ok: 1, why: 'Revisa siempre la versión descargada, no solo la vista previa: los formatos cambian al exportar (diapositivas que desbordan, datos cortados, diseño roto).' }
+  ];
+  var quizBox = $('#quizContainer');
+  var quizCount = $('#quizCount');
+  var quizResult = $('#quizResult');
+  var quizReset = $('#quizReset');
+  var contestadas = 0;
+  var acertadas = 0;
+
+  function pintaResultado() {
+    if (!quizResult) { return; }
+    var total = QUIZ.length;
+    var titulo, detalle;
+    if (acertadas === total) {
+      titulo = '¡Excelente! Acertaste ' + acertadas + ' de ' + total + ' 🎉';
+      detalle = 'Dominas Estudio, la revisión y la exportación. Ahora aplica lo aprendido en tu cuaderno.';
+    } else if (acertadas >= total - 2) {
+      titulo = '¡Muy bien! Acertaste ' + acertadas + ' de ' + total;
+      detalle = 'Repasa los temas donde falló y vuelve a intentarlo.';
+    } else {
+      titulo = 'Buen intento: acertaste ' + acertadas + ' de ' + total;
+      detalle = 'Vuelve a los temas de arriba, prueba los formatos interactivos y repite el quiz.';
+    }
+    quizResult.innerHTML = '<div><b>' + titulo + '</b><span>' + detalle + '</span></div>';
+    quizResult.classList.add('show');
+  }
+
+  function construirQuiz() {
+    if (!quizBox) { return; }
+    contestadas = 0; acertadas = 0;
+    if (quizResult) { quizResult.classList.remove('show'); quizResult.innerHTML = ''; }
+    if (quizCount) { quizCount.textContent = 'Respondidas 0 de ' + QUIZ.length; }
+    quizBox.innerHTML = '';
+    QUIZ.forEach(function (item, qi) {
+      var bloque = document.createElement('div');
+      bloque.className = 'quiz-q';
+      var h4 = document.createElement('h4');
+      var num = document.createElement('span');
+      num.className = 'quiz-num';
+      num.textContent = String(qi + 1);
+      h4.appendChild(num);
+      h4.appendChild(document.createTextNode(' ' + item.q));
+      bloque.appendChild(h4);
+      var opts = document.createElement('div');
+      opts.className = 'quiz-opts';
+      var expl = document.createElement('div');
+      expl.className = 'quiz-expl';
+      item.opts.forEach(function (texto, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'qopt';
+        b.textContent = texto;
+        b.addEventListener('click', function () {
+          var bien = oi === item.ok;
+          $$('.qopt', bloque).forEach(function (o) { o.disabled = true; });
+          b.classList.add(bien ? 'correct' : 'wrong');
+          if (!bien) {
+            $$('.qopt', bloque)[item.ok].classList.add('correct');
+          }
+          expl.textContent = (bien ? '✓ ¡Correcto! ' : '✗ Revisa: ') + item.why;
+          expl.classList.add('show');
+          contestadas++;
+          if (bien) { acertadas++; }
+          if (quizCount) { quizCount.textContent = 'Respondidas ' + contestadas + ' de ' + QUIZ.length; }
+          if (contestadas === QUIZ.length) { pintaResultado(); }
+        });
+        opts.appendChild(b);
+      });
+      bloque.appendChild(opts);
+      bloque.appendChild(expl);
+      quizBox.appendChild(bloque);
+    });
+  }
+  if (quizBox) {
+    construirQuiz();
+    if (quizReset) {
+      quizReset.addEventListener('click', function () {
+        construirQuiz();
+        if (quizBox.scrollIntoView) { quizBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    }
+  }
+
+  /* ---------- Escape: cerrar menú ---------- */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { cerrarMenu(); }
+  });
+})();
+
+</script>
+</body>
+</html>
